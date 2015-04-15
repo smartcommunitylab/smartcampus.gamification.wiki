@@ -10,27 +10,24 @@
 
 ## Games
 
+in console homepage you can find the list of your games.
 
-<span>in console homepage you can find the list of your games.</span>
+You can delete a game clicking the X button (after confirmation, as every delete operation in the console), view game details clicking on game name or create a new game clicking “</span><span class="c22">Add new game</span><span>”</span><span> button.
 
-<span>You can delete a game clicking the X button (after confirmation, as every delete operation in the console), view game details clicking on game name or create a new game clicking “</span><span class="c22">Add new game</span><span>”</span><span> button.</span>
-
-<span></span>
 
 <span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 246.00px;">![screen1.png](images/image03.png)</span>
 
-<span></span>
 
-<span>You can create a new game inserting the name and eventually an expiration date for it.</span>
 
-<span></span>
+You can create a new game inserting the name and eventually an expiration date for it.
+
+
 
 <span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 316.00px;">![screen2.png](images/image05.png)</span>
 
-<span></span>
 
-<span>Game Details</span>
--------------------------
+## Game Details
+
 
 <span>Game details presents on the left the menu of game components and on the right the page of selected component.</span>
 
