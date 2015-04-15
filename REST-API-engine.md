@@ -1,12 +1,4 @@
-<span>REST API engine</span>
-============================
-
-<span>Execute an action</span>
-------------------------------
-
-<span></span>
-
-[](#)[](#)
+## Execute an action
 
 <table>
 <colgroup>
@@ -48,16 +40,7 @@
 </tbody>
 </table>
 
-<span></span>
-
-<span>Read player state</span>
-------------------------------
-
-<span></span>
-
-<span></span>
-
-[](#)[](#)
+## Read player state
 
 <table>
 <colgroup>
@@ -103,16 +86,7 @@
 </tbody>
 </table>
 
-<span></span>
-
-<span>Read all player state in game</span>
-------------------------------------------
-
-<span></span>
-
-<span></span>
-
-[](#)[](#)
+## Read all player state in game
 
 <table>
 <colgroup>
@@ -158,14 +132,9 @@
 </tbody>
 </table>
 
-<span></span>
 
-<span>Read notifications about a player</span>
-----------------------------------------------
 
-<span></span>
-
-[](#)[](#)
+## Read notifications about a player
 
 <table>
 <colgroup>
@@ -210,18 +179,7 @@
 </tbody>
 </table>
 
-<span></span>
-
-<span></span>
-
-<span>Read notifications of a game</span>
------------------------------------------
-
-<span></span>
-
-<span></span>
-
-[](#)[](#)
+## Read notifications of a game
 
 <table>
 <colgroup>
@@ -265,7 +223,3 @@
 </tr>
 </tbody>
 </table>
-
-<span></span>
-
-<span></span>
