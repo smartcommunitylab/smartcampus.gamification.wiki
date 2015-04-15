@@ -2,13 +2,12 @@ Each game model defined with the gamification engine consists of a set of elemen
 
 ## Game
 
-
 The game is a container of other element and is defined with the following set of attributes:
 
-*   id: automatically assigned from system. It uniquely identifies the game within the engine instance. The game ID is important for relating the actions to the game state during the execution.
-*   name: the game name.
-*   owner: the user owner of the game. This is the ID of the game manager, and is relevant for the multitenant execution environment. 
-*   game model: the set of concept instances used by this specific game (different types of points, badges, rules, classifications, etc).
+*   **id**: automatically assigned from system. It uniquely identifies the game within the engine instance. The game ID is important for relating the actions to the game state during the execution.
+*   **name**: the game name.
+*   **owner**: the user owner of the game. This is the ID of the game manager, and is relevant for the multitenant execution environment. 
+*   **game model**: the set of concept instances used by this specific game (different types of points, badges, rules, classifications, etc).
 
 ## Game Action
 
@@ -22,7 +21,7 @@ The game concepts represent elements like points and badges. Each game may defin
 
 A rule defines how the state of the users changes in reaction to some actions. Rules follow the “event-condition-action” paradigm, where event corresponds to the game action triggering the rule, condition represent the situation around the current user state and the action payload, and the action defines how the state should evolve (e.g., points that are added, badge that is earned, and the notification is sent).
 
-Currently, the Drools Rule ([http://www.drools.org/](http://www.google.com/url?q=http%3A%2F%2Fwww.drools.org%2F&sa=D&sntz=1&usg=AFQjCNEi8qMdKTUODEboC3eHjBTF_58_Tw)) language is used for specifying the game rools.
+Currently, the Drools Rule ([http://www.drools.org/](http://www.drools.org/)) language is used for specifying the game rules.
 
 ## Game Tasks
 
