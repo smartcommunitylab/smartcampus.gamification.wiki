@@ -1,163 +1,103 @@
-<span>Tutorial</span>
-=====================
+This section explores in detail our demo-game, which is packaged with the engine. Visit the administration web console to have a look to following explanations.
 
-<span></span>
+## Mobility Game
 
-<span>This section explores in detail our demo-game, which is packaged with the engine. Visit the administration web console to have a look to following explanations. </span>
+The game target the mobility domain, where the objective is to incentivate the users of the mobility information application on planning the trips with the app focusing on the promoted transport means and modalities.
 
-<span></span>
+### Game Concepts
 
-<span>Mobility Game</span>
---------------------------
+The game defined three point concepts
 
-<span>The game target the mobility domain, where the objective is to incentivate the users of the mobility information application on planning the trips with the app focusing on the promoted transport means and modalities.</span>
+* green leaves, corresponding to the “green” movements in the city
+* health, corresponding to healthier transport means (bike, walk)
+* p+r (park-and-ride, where the external parkings and bike sharing is promoted.
 
-### <span>Game Concepts</span>
+Also, four badge collections concepts (green leaves, health, p+r, special) are introduced.The collections will be used to collect badges earned on the three point types plus a special one to collect special badges.
 
-<span>The game defined three point concepts </span>
+### Game Actions
 
--   <span class="c11">green leaves</span><span>, corresponding to the “green” movements in the city</span>
--   <span class="c11">health</span><span>, corresponding to healthier transport means (bike, walk) </span>
--   <span class="c11">p+r </span><span>(park-and-ride, where the external parkings and bike sharing is promoted. </span>
+Moreover game has two actions: save\_itinerary (external) and classification (internal action to define some classification tasks).
 
-<span>Also, four badge collections concepts (</span><span class="c11">green leaves</span><span>,</span><span class="c11"> health</span><span>,</span><span class="c11"> p+r</span><span>,</span><span class="c11"> special</span><span>) are introduced.The collections will be used to collect badges earned on the three point types plus a special one to collect special badges.</span>
+### Game Rules
 
-### <span>Game Actions</span>
+A set of rules is specified to control the different type of points and to trigger badges and classifiations. For example, the following rule is used to state that the user will gain a “10-green-point” badge when he gains first 10 green points:
 
-<span>Moreover game has two actions: </span><span class="c11">save\_itinerary</span><span> (external) and </span><span class="c11">classification</span><span> (internal action to define some classification tasks).</span>
+More specifically, this rule is executed when player has collected more than 10 points of type green leaves and he hasn’t yet earned the badge 10-point-green. Other two lines in condition part are used only to bound values in variables. When condition is satisfied a log message will be written, the badge 10-point-green is inserted in relative badge collections, a notification will be sent to the system to inform that user has gained a new badge, and the badge collection object will be updated.
 
-### <span>Game Rules</span>
+```
+rule "10 point green badge"
+salience -1000
+when
+    PointConcept(name == 'green leaves', score \>= 10.0)
+    $bc : BadgeCollectionConcept(name == "green leaves", badgeEarned not contains '10-point-green')
+    Game( $gameId: id)
+    Player( $playerId : id)
+then
+    log("apply \\'10-point-green badge\\'");
+    $bc.getBadgeEarned().add('10-point-green');
+    insert( new BadgeNotification($gameId,$playerId,'10-point-green'));
+    update( $bc );
+end
+```
 
-<span>A set of rules is specified to control the different type of points and to trigger badges and classifiations. For example, the following rule is used to state that the user will gain a “10-green-point” badge when he gains first 10 green points:</span>
 
-<span></span>
+### Game Classification Tasks
 
-<span>More specifically, this rule is executed when player has collected more than 10 points of type green leaves and he hasn’t yet earned the badge 10-point-green. Other two lines in condition part are used only to bound values in variables. When condition is satisfied a log message will be written, the badge 10-point-green is inserted in relative badge collections, a notification will be sent to the system to inform that user has gained a new badge, and the badge collection object will be updated.</span>
+Our demo game defined six classification tasks. These tasks are used to calculated the week classifications on green leaves, health and p+r points and the final classifications.
 
-<span></span>
+In particular a week classification, green leaves for example, rewards the player with better score on green leaves points of the week. The same thing is done for health and p+r points.
 
-<span class="c4">rule "10 point green badge"</span>
+A final classification rewards the better 3 players on single point type.
 
-<span class="c4">    salience -1000</span>
+## Game Execution 
 
-<span class="c4">when</span>
+To simulate the game execution, the engine REST API may be exploited. The API defines the methods for triggering user action, reading the user state, and reading the user notifications. Detailed explanation of the engine REST API interface is [here](REST API engine).
 
-<span class="c4">        PointConcept(name == 'green leaves', score \>= 10.0)</span>
+***NOTE***: to access all the API methods the game ID parameter should be provided. Game ID is generated by the platform and is shown in the game “card” in the console. Use that value to perform the requests.
 
-<span class="c4">        $bc : BadgeCollectionConcept(name == "green leaves", badgeEarned not contains '10-point-green')</span>
+***NOTE***: all the API methods defined below are relative to the engine endpoint. In case of the local installation, the  [http://localhost:8080](http://localhost:8080) should be used. When the SaaS version is used, the following endpoint is due: [https://dev.smartcommunitylab.it/gamification](https://dev.smartcommunitylab.it/gamification).
 
-<span class="c4">        Game( $gameId: id)</span>
+### Initial State
 
-<span class="c4">        Player( $playerId : id)</span>
+Initially, the user state is empty. To read the user state the following request may be performed (here and later we will use the value “1” to represent the user ID):
 
-<span class="c4">then</span>
+```
+GET /gengine</span>/state/<gameId>/1
+{  
+   "playerId":"1",
+   "gameId":"<gameId>",
+   "state":{  
+      "BadgeCollectionConcept":[  
+         {  "name":"p+r","badgeEarned":[] },
+         {  "name":"green leaves", "badgeEarned":[]},
+         {  "name":"special", "badgeEarned":[] },
+         {  "name":"health", "badgeEarned":[] }
+      ],
+      "PointConcept":[  
+         {  "name":"p+r", "score":0.0 },
+         {  "name":"health", "score":0.0 },
+         {  "name":"green leaves", "score":0.0 }
+      ]
+   }
+}
 
-<span class="c4">    log("apply \\'10-point-green badge\\'");</span>
+```
+### Triggering User Action
 
-<span class="c4">    $bc.getBadgeEarned().add('10-point-green');</span>
+In order to reflect the user activities (i.e., planning and performing the trips), the corresponding actions should be triggered. For example, to reflect the fact that the user has performed a trip of 1 km in bicycle: 
 
-<span class="c4">    insert( new BadgeNotification($gameId,$playerId,'10-point-green'));</span>
+```
+POST /gengine/execute
+{
+    "gameId": "<gameId>",
+    "userId": "1",
+    "actionId": "save_itinerary",
+    "data": {
+        "bikeDistance": 1.0
+    }
+}
+```
 
-<span class="c4">    update( $bc );</span>
-
-<span class="c4">end</span>
-
-<span></span>
-
-### <span>Game Classification Tasks</span>
-
-<span>Our demo game defined six classification tasks. These tasks are used to calculated the week classifications on green leaves, health and p+r points and the final classifications.</span>
-
-<span>In particular a week classification, green leaves for example, rewards the player with better score on green leaves points of the week. The same thing is done for health and p+r points.</span>
-
-<span>A final classification rewards the better 3 players on single point type.</span>
-
-<span></span>
-
-<span>Game Execution </span>
-----------------------------
-
-<span>To simulate the game execution, the engine REST API may be exploited. The API defines the methods for triggering user action, reading the user state, and reading the user notifications. Detailed explanation of the engine REST API interface is </span><span class="c0">[here](#h.tkyzddjbhszc)</span><span>. </span>
-
-<span></span>
-
-<span class="c11">NOTE</span><span>: to access all the API methods the game ID parameter should be provided. Game ID is generated by the platform and is shown in the game “card” in the console. Use that value to perform the requests.</span>
-
-<span></span>
-
-<span class="c11">NOTE</span><span>: all the API methods defined below are relative to the engine endpoint. In case of the local installation, the  </span><span class="c0">[http://localhost:8080](http://www.google.com/url?q=http%3A%2F%2Flocalhost%3A8080&sa=D&sntz=1&usg=AFQjCNHe-wK21qitFTuLNvLF8GFyaOoS3w)</span><span class="c4"> </span><span>should be used. When the SaaS version is used, the following endpoint is due: </span><span class="c0">[https://dev.smartcommunitylab.it/gamification](https://www.google.com/url?q=https%3A%2F%2Fdev.smartcommunitylab.it%2Fgamification&sa=D&sntz=1&usg=AFQjCNEZSpXrMqe_Ym88AvU0D-YP38RX7Q)</span><span>.</span>
-
-### <span>Initial State</span>
-
-<span>Initially, the user state is empty. To read the user state the following request may be performed (here and later we will use the value “1” to represent the user ID):</span>
-
-<span></span>
-
-<span class="c4">GET</span><span class="c4"> /gengine</span><span class="c4">/state/\<gameId\>/1</span>
-
-<span class="c4"></span>
-
-<span class="c4">{  </span>
-
-<span class="c4">   "playerId":"1",</span>
-
-<span class="c4">   "gameId":"\<gameId\>",</span>
-
-<span class="c4">   "state":{  </span>
-
-<span class="c4">      "BadgeCollectionConcept":[  </span>
-
-<span class="c4">         {  "name":"p+r","badgeEarned":[] },</span>
-
-<span class="c4">         {  "name":"green leaves", "badgeEarned":[]},</span>
-
-<span class="c4">         {  "name":"special", "badgeEarned":[] },</span>
-
-<span class="c4">         {  "name":"health", "badgeEarned":[] }</span>
-
-<span class="c4">      ],</span>
-
-<span class="c4">      "PointConcept":[  </span>
-
-<span class="c4">         {  "name":"p+r", "score":0.0 },</span>
-
-<span class="c4">         {  "name":"health", "score":0.0 },</span>
-
-<span class="c4">         {  "name":"green leaves", "score":0.0 }</span>
-
-<span class="c4">      ]</span>
-
-<span class="c4">   }</span>
-
-<span class="c4">}</span>
-
-<span></span>
-
-### <span>Triggering User Action</span>
-
-<span>In order to reflect the user activities (i.e., planning and performing the trips), the corresponding actions should be triggered. For example, to reflect the fact that the user has performed a trip of 1 km in b</span><span>i</span><span>c</span><span>y</span><span>cle: </span>
-
-<span></span>
-
-<span class="c4">POST </span><span class="c4">/gengine/execute</span>
-
-<span class="c4">{</span>
-
-<span class="c4">    "gameId": "\<gameId\>",</span>
-
-<span class="c4">    "userId": "1",</span>
-
-<span class="c4">    "actionId": "save\_itinerary",</span>
-
-<span class="c4">    "data": {</span>
-
-<span class="c4">        "bikeDistance": 1.0</span>
-
-<span class="c4">    }</span>
-
-<span class="c4">}</span>
-
-<span></span>
 
 <span>In the JSON request body we can see the fields used during a engine execution call:</span>
 
