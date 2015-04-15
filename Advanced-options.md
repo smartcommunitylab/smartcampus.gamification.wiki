@@ -1,9 +1,5 @@
 The gamification engine configuration can be modified using the following properties that one can pass to the engine run command arguments:
 
-<span></span>
-
-[](#)[](#)
-
 <table>
 <colgroup>
 <col width="33%" />
