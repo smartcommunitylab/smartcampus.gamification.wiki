@@ -9,7 +9,7 @@
 <span></span>
 
 ## Games
-------------------
+
 
 <span>in console homepage you can find the list of your games.</span>
 
