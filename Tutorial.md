@@ -80,8 +80,8 @@ GET /gengine</span>/state/<gameId>/1
       ]
    }
 }
-
 ```
+
 ### Triggering User Action
 
 In order to reflect the user activities (i.e., planning and performing the trips), the corresponding actions should be triggered. For example, to reflect the fact that the user has performed a trip of 1 km in bicycle: 
@@ -99,229 +99,127 @@ POST /gengine/execute
 ```
 
 
-<span>In the JSON request body we can see the fields used during a engine execution call:</span>
-
--   <span>gameId identifies the game</span>
--   <span>actionId activates a set of game rules</span>
--   <span>userId identifies the player target of execution</span>
--   <span>data is the set of data about user on which execute the action</span>
-
-<span></span>
-
-<span>Calling the player state again, we will see</span>
-
-<span></span>
-
-<span class="c4">  </span>
-
-<span class="c4">   "playerId":"1",</span>
-
-<span class="c4">   "gameId":"\<gameId\>",</span>
-
-<span class="c4">   "state":{  </span>
-
-<span class="c4">      "BadgeCollectionConcept":[  </span>
-
-<span class="c4">         {  "name":"p+r","badgeEarned":[] },</span>
-
-<span class="c4">         {  "name":"green leaves", "badgeEarned":[]},</span>
-
-<span class="c4">         {  "name":"special", "badgeEarned":["</span><span class="c4 c11">zero-impact</span><span class="c4">"] },</span>
-
-<span class="c4">         {  "name":"health", "badgeEarned":[] }</span>
-
-<span class="c4">      ],</span>
-
-<span class="c4">      "PointConcept":[  </span>
-
-<span class="c4">         {  "name":"p+r", "score":0.0 },</span>
-
-<span class="c4">         {  "name":"health", "score":</span><span class="c4 c11">3.0</span><span class="c4"> },</span>
-
-<span class="c4">         {  "name":"green leaves", "score":</span><span class="c4 c11">5.0</span><span class="c4"> }</span>
-
-<span class="c4">      ]</span>
-
-<span class="c4">   }</span>
-
-<span class="c4">}</span>
-
-<span></span>
-
-<span>So player 1 gained 5 green leaves points, 3 health points and “zero-impact” badge in special badge collection.</span>
-
-<span></span>
-
-<span>How did he gain these points ? Let’s analyze an extract of </span><span class="c22">greenPoints</span><span>, </span><span class="c22">constants</span><span>, </span><span class="c22">healthPoints</span><span> and </span><span class="c22">specialBadges</span><span> rules, that are the rules involved in this.</span>
-
-<span></span>
-
-<span></span>
-
-<span class="c4">rule "update green points"</span>
-
-<span class="c4">when</span>
-
-<span class="c4">        InputData( </span><span class="c4 c11">$bike : data["bikeDistance"]</span><span class="c4">, $walk : data["walkDistance"], $bus : data["busDistance"],$train : data["trainDistance"])</span>
-
-<span class="c4">        $pc : PointConcept(name == "green leaves")</span>
-
-<span class="c4">then</span>
-
-<span class="c4">    log("apply \\'update green points\\'");</span>
-
-<span class="c4">    Double bike = $bike != null ? (Double) $bike : 0;</span>
-
-<span class="c4">    Double walk = $walk != null ? (Double) $walk : 0;</span>
-
-<span class="c4">    Double bus = $bus != null ? (Double) $bus : 0;</span>
-
-<span class="c4">    Double train = $train != null ? (Double) $train : 0;</span>
-
-<span class="c4"></span>
-
-<span class="c4">    </span><span class="c4 c11">Long dist1 = Math.round(bike + walk);</span>
-
-<span class="c4">    Long dist2 = Math.round(bus + train);</span>
-
-<span class="c4">    </span>
-
-<span class="c4">    $pc.setScore(</span><span class="c4 c11">$pc.getScore() + green\_walk\_bike\_points \* dist1</span><span class="c4"> +</span>
-
-<span class="c4">                 green\_bus\_train\_points \* dist2);</span>
-
-<span class="c4">    </span><span class="c4 c11">update</span><span class="c4">($pc);</span>
-
-<span class="c4">end</span>
-
-<span></span>
-
-<span>In greenPoints rule when a data </span><span class="c22">bikeDistance</span><span> is found, green score of player 1 is incremented of green\_walk\_bike\_points \* distance points (green\_walk\_bike\_points is a constant and its value is in rule </span><span class="c22">constants</span><span>).</span>
-
-<span></span>
-
-<span class="c4">\# GREEN BONUS</span>
-
-<span class="c4">green\_walk\_bike\_points=5</span>
-
-<span class="c4"></span>
-
-<span>So for 1 kilometer in bicycle player 1 gained 5 points.</span>
-
-<span></span>
-
-<span>The same thing happened for health points assignment.</span>
-
-<span></span>
-
-<span class="c4">rule "update health points"</span>
-
-<span class="c4">when</span>
-
-<span class="c4">        InputData( </span><span class="c4 c11">$bike : data["bikeDistance"]</span><span class="c4">, $walk : data["walkDistance"])</span>
-
-<span class="c4">        $pc : PointConcept(name == "health")</span>
-
-<span class="c4">then</span>
-
-<span class="c4">    log("apply \\'update health points\\'");</span>
-
-<span class="c4">    Double bike = $bike != null ? (Double) $bike : 0;</span>
-
-<span class="c4">    Double walk = $walk != null ? (Double) $walk : 0;</span>
-
-<span class="c4"></span>
-
-<span class="c4">    Long dist1 = Math.round(walk);</span>
-
-<span class="c4">    </span><span class="c4 c11">Long dist2 = Math.round(bike);</span>
-
-<span class="c4">    </span>
-
-<span class="c4">        $pc.setScore($pc.getScore() + health\_walk\_points \* dist1 +</span><span class="c4 c11"> </span>
-
-<span class="c4 c11">                    health\_bike\_points \* dist2</span><span class="c4">);</span>
-
-<span class="c4">        update($pc);</span>
-
-<span class="c4">end</span>
-
-<span></span>
-
-<span class="c4">\# HEALTH BONUS</span>
-
-<span class="c4">health\_walk\_points=10</span>
-
-<span class="c4">health\_bike\_points=3</span>
-
-<span></span>
-
-<span></span>
-
-<span>Let’s see how zero-impact badge is assigned in </span><span class="c22">specialBadges</span><span> rules</span>
-
-<span></span>
-
-<span class="c4">rule "zero impact badge"</span>
-
-<span class="c4">    salience -1000</span>
-
-<span class="c4">when</span>
-
-<span class="c4">           InputData((data['walkDistance'] != null || </span><span class="c4">data['bikeDistance'] != null</span><span class="c4">) </span>
-
-<span class="c4">      && ((data['busDistance'] == null || data['busDistance'] == 0) </span>
-
-<span class="c4">      &&  (data['carDistance'] == null || data['carDistance'] == 0)))</span>
-
-<span class="c4">      </span>
-
-<span class="c4">     $bc : BadgeCollectionConcept(name == "special", </span>
-
-<span class="c4">                                  badgeEarned not contains 'zero-impact')</span>
-
-<span class="c4">     Game( $gameId: id)</span>
-
-<span class="c4">     Player( $playerId : id)</span>
-
-<span class="c4">then</span>
-
-<span class="c4">    log("apply \\'zero-impact badge\\'");</span>
-
-<span class="c4">    </span><span class="c4 c11">$bc.getBadgeEarned().add('zero-impact');</span>
-
-<span class="c4">    update( $bc );</span>
-
-<span class="c4">  </span><span class="c4 c11">  insert( new BadgeNotification($gameId,$playerId,'zero-impact'));</span>
-
-<span class="c4">end</span>
-
-<span></span>
-
-<span>The bold lines are the most interesting: the first added badge to player 1 special badges, the second one send a notification in the system. </span>
-
-<span></span>
-
-<span>To see the notification, the notification REST API may be used. For example:</span>
-
-<span></span>
-
-<span class="c4">GET /gengine/notification/\<gameId\>/1</span>
-
-<span></span>
-
-<span class="c4">[</span>
-
-<span class="c4">   {</span>
-
-<span class="c4">"gameId":"demo-game",</span>
-
-<span class="c4">"playerId":"1",</span>
-
-<span class="c4">"timestamp":1427804153766,</span>
-
-<span class="c4">"badge":"zero-impact"</span>
-
-<span class="c4">   }</span>
-
-<span class="c4">]</span>
+In the JSON request body we can see the fields used during a engine execution call:
+
+*   gameId identifies the game
+*   actionId activates a set of game rules
+*   userId identifies the player target of execution
+*   <span>data is the set of data about user on which execute the action
+
+Calling the player state again, we will see
+
+```
+  "playerId":"1",
+   "gameId":"<gameId>",
+   "state":{  
+      "BadgeCollectionConcept":[  
+         {  "name":"p+r","badgeEarned":[] },
+         {  "name":"green leaves", "badgeEarned":[]},
+         {  "name":"special", "badgeEarned":["zero-impact"] },
+         {  "name":"health", "badgeEarned":[] }
+      ],
+      "PointConcept":[  
+         {  "name":"p+r", "score":0.0 },
+         {  "name":"health", "score":3.0 },
+         {  "name":"green leaves", "score":5.0 }
+      ]
+   }
+}
+```
+
+So player 1 gained 5 green leaves points, 3 health points and “zero-impact” badge in special badge collection.
+
+How did he gain these points ? Let’s analyze an extract of greenPoints, constants, healthPoints and specialBadges rules, that are the rules involved in this.
+
+```
+rule "update green points"
+when
+    InputData( $bike : data["bikeDistance"], $walk : data["walkDistance"], $bus : data["busDistance"],$train : data["trainDistance"])
+    $pc : PointConcept(name == "green leaves")
+then
+    log("apply \'update green points\'");
+    Double bike = $bike != null ? (Double) $bike : 0;
+    Double walk = $walk != null ? (Double) $walk : 0;
+    Double bus = $bus != null ? (Double) $bus : 0;
+    Double train = $train != null ? (Double) $train : 0;
+
+    Long dist1 = Math.round(bike + walk);
+    Long dist2 = Math.round(bus + train);
+    
+    $pc.setScore($pc.getScore() + green_walk_bike_points * dist1 +
+                 green_bus_train_points * dist2);
+    update($pc);
+end
+```
+In greenPoints rule when a data bikeDistance is found, green score of player 1 is incremented of green_walk_bike_points * distance points (green_walk_bike_points is a constant and its value is in rule constants).
+
+```
+# GREEN BONUS
+green_walk_bike_points=5
+```
+So for 1 kilometer in bicycle player 1 gained 5 points.
+
+The same thing happened for health points assignment.
+
+```
+rule "update health points"
+when
+    InputData( $bike : data["bikeDistance"], $walk : data["walkDistance"])
+    $pc : PointConcept(name == "health")
+then
+    log("apply \'update health points\'");
+    Double bike = $bike != null ? (Double) $bike : 0;
+    Double walk = $walk != null ? (Double) $walk : 0;
+
+    Long dist1 = Math.round(walk);
+    Long dist2 = Math.round(bike);
+    
+    $pc.setScore($pc.getScore() + health_walk_points * dist1 + 
+                    health_bike_points * dist2);
+    update($pc);
+end
+```
+
+```
+# HEALTH BONUS
+health_walk_points=10
+health_bike_points=3
+```
+
+Let’s see how zero-impact badge is assigned in specialBadges rules
+
+```
+rule "zero impact badge"
+    salience -1000
+when
+       InputData((data['walkDistance'] != null || data['bikeDistance'] != null) 
+      && ((data['busDistance'] == null || data['busDistance'] == 0) 
+      &&  (data['carDistance'] == null || data['carDistance'] == 0)))
+      
+     $bc : BadgeCollectionConcept(name == "special", 
+                                  badgeEarned not contains 'zero-impact')
+     Game( $gameId: id)
+     Player( $playerId : id)
+then
+    log("apply \'zero-impact badge\'");
+    $bc.getBadgeEarned().add('zero-impact');
+    update( $bc );
+    insert( new BadgeNotification($gameId,$playerId,'zero-impact'));
+end
+```
+The bold lines are the most interesting: the first added badge to player 1 special badges, the second one send a notification in the system.
+
+To see the notification, the notification REST API may be used. For example:
+
+```
+GET /gengine/notification/<gameId>/1
+
+[
+   {
+"gameId":"demo-game",
+"playerId":"1",
+"timestamp":1427804153766,
+"badge":"zero-impact"
+   }
+]
+```
