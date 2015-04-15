@@ -1,23 +1,18 @@
-<span>The Gamification Engine is equipped with a Web console, where the games may be configured.</span>
+The Gamification Engine is equipped with a Web console, where the games may be configured.
 
-<span>When run locally, the web console is accessible through the following link</span>
+When run locally, the web console is accessible through the following link
 
-<span></span>
 
-<span class="c0">[http://localhost:8080/consoleweb/](http://www.google.com/url?q=http%3A%2F%2Flocalhost%3A8080%2Fconsoleweb%2F&sa=D&sntz=1&usg=AFQjCNFxGaa06UO3bT7cyBkArpFpGCtjkQ)</span>
-
-<span></span>
+[http://localhost:8080/consoleweb/](http://www.google.com/url?q=http%3A%2F%2Flocalhost%3A8080%2Fconsoleweb%2F&sa=D&sntz=1&usg=AFQjCNFxGaa06UO3bT7cyBkArpFpGCtjkQ)
 
 ## Games
 
 in console homepage you can find the list of your games.
 
-You can delete a game clicking the X button (after confirmation, as every delete operation in the console), view game details clicking on game name or create a new game clicking “</span><span class="c22">Add new game</span><span>”</span><span> button.
+You can delete a game clicking the X button (after confirmation, as every delete operation in the console), view game details clicking on game name or create a new game clicking “Add new game</span><span>” button.
 
 
 <span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 246.00px;">![screen1.png](images/image03.png)</span>
-
-
 
 You can create a new game inserting the name and eventually an expiration date for it.
 
@@ -59,9 +54,6 @@ Actions page show the list of actions bound to the game with the possibility to 
 ### Game Rules
 
 Rules page presents the list of rules created. You have the possibility to insert a new rule, edit or delete it.
-
-
-
 A rule can have a name (if you not insert it, the system will create automatically one) and a mandatory content. System will provide a syntax validation before insert it, it will show a list of occurred errors.
 
 <span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 390.67px;">![screen7.png](images/image01.png)</span>
@@ -78,13 +70,13 @@ Actually you can create only task of classification.
 Classification task has following fields:
 
 
-*   <span class="c11">Name</span><span>: name of the task</span>
-*   <span class="c11">Cron expression</span><span>: task schedule is represent by a linux cron expression (some examples here </span><span class="c0">[http://www.quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger](http://www.google.com/url?q=http%3A%2F%2Fwww.quartz-scheduler.org%2Fdocumentation%2Fquartz-1.x%2Ftutorials%2Fcrontrigger&sa=D&sntz=1&usg=AFQjCNGYD61GoWSMBfO9qKO6LH4TwFifFg)</span><span> )</span>
-*   <span class="c11">Number elements in classification</span><span>: how many positions there are in your podium</span>
-*   <span class="c11">Point concept name</span><span>: point concept on which task will calculate the podium</span>
-*   <span class="c11">Classification name</span><span>: name of the classification.</span>
+*   Name: name of the task
+*   Cron expression: task schedule is represent by a linux cron expression (some examples here [http://www.quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger](http://www.google.com/url?q=http%3A%2F%2Fwww.quartz-scheduler.org%2Fdocumentation%2Fquartz-1.x%2Ftutorials%2Fcrontrigger&sa=D&sntz=1&usg=AFQjCNGYD61GoWSMBfO9qKO6LH4TwFifFg))
+*   Number elements in classification: how many positions there are in your podium
+*   Point concept name: point concept on which task will calculate the podium
+*   Classification name: name of the classification.
 
-<span class="c11">ATTENTION: if you decide to use one or more classification task instances remember to add to the game an action called ‘</span><span class="c11 c22">classification</span><span class="c11">’. Otherwise task rules will never be applied. </span>
+**ATTENTION: if you decide to use one or more classification task instances remember to add to the game an action called _classification_. Otherwise task rules will never be applied.**
 
 
 <span style="overflow: hidden; display: inline-block; margin: 0.00px 0.00px; border: 0.00px solid #000000; transform: rotate(0.00rad) translateZ(0px); -webkit-transform: rotate(0.00rad) translateZ(0px); width: 624.00px; height: 332.00px;">![screen9.png](images/image04.png)</span>
