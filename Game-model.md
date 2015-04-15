@@ -1,16 +1,11 @@
-<span>Game model</span>
-=======================
+Each game model defined with the gamification engine consists of a set of elements, such as game actions, game concepts, rules, and tasks. During the game execution, the game state is being populated and maintained. The game state is represented with the state of its individual players, namely user state, such as current user points, badges earned, etc.
 
-<span></span>
+## Game
 
-<span>Each game model defined with the gamification engine consists of a set of elements, such as game </span><span class="c22">actions</span><span>, game </span><span class="c22">concepts</span><span>, </span><span class="c22">rules</span><span>, and </span><span class="c22">tasks</span><span>. During the game execution, the game </span><span class="c22">state</span><span> is being populated and maintained. The game state is represented with the state of its individual players, namely</span><span> </span><span class="c22">user state</span><span>, such as current user points, badges earned, etc.</span>
 
-<span>Game</span>
------------------
+The game is a container of other element and is defined with the following set of attributes:
 
-<span>The game is a container of other element and is defined with the following set of attributes:</span>
-
--   <span class="c11">id</span><span>: automatically assigned from system. It uniquely identifies the game within the engine instance. The game ID is important for relating the actions to the game state during the execution.</span>
+*   <span class="c11">id</span><span>: automatically assigned from system. It uniquely identifies the game within the engine instance. The game ID is important for relating the actions to the game state during the execution.</span>
 -   <span class="c11">name</span><span>: the game name.</span>
 -   <span class="c11">owner</span><span>: the user owner of the game. This is the ID of the game manager, and is relevant for the multitenant execution environment. </span>
 -   <span class="c11">game model</span><span>: the set of concept instances used by this specific game (different types of points, badges, rules, classifications, etc).</span>
