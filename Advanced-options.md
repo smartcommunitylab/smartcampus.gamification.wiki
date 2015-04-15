@@ -1,7 +1,4 @@
-<span>Advances options</span>
-=============================
-
-<span>The gamification engine configuration can be modified using the following properties that one can pass to the engine run command arguments:</span>
+The gamification engine configuration can be modified using the following properties that one can pass to the engine run command arguments:
 
 <span></span>
 
@@ -68,11 +65,3 @@
 </tr>
 </tbody>
 </table>
-
-<span></span>
-
-<span></span>
-
-<span></span>
-
-<span></span>
