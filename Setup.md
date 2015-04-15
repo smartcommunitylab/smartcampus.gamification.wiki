@@ -26,9 +26,12 @@ To compile from sources
 
 ### Build
 
-1. Clone the sources:  `git checkout https://github.com/smartcommunitylab/smartcampus.gamification.git`
-2. build core with Apache Maven (from the smartcampus.gamification/game-engine.core):  `mvn install`
-3.  build web app with Apache Maven (from the smartcampus.gamification/game-engine.web):  `mvn package`
+1. Clone the sources:  
+    `git checkout https://github.com/smartcommunitylab/smartcampus.gamification.git`
+2. build core with Apache Maven (from the smartcampus.gamification/game-engine.core):  
+    `mvn install`
+3.  build web app with Apache Maven (from the smartcampus.gamification/game-engine.web):  
+    `mvn package`
 
 This will produce the ready-to-use executable jar with embedded web server (in the game-engine.web/target folder).
 
@@ -49,11 +52,11 @@ When engine is running you can access the administration console following the l
 
 [http://localhost:8080/consoleweb/](http://localhost:8080/consoleweb/)
 
-Read the tutorial to learn how to use console [here](#h.ta4xjonr58ht).
+Read the tutorial to learn how to use console [here](Tutorial).
 
 
 
-You can invoke operations on engine use its REST API interface. (for details [here](#h.tkyzddjbhszc))
+You can invoke operations on engine use its REST API interface. (for details [here](REST API engine))
 
 ## SmartCommunity Gamification SaaS
 
