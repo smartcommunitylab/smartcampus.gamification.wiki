@@ -207,7 +207,7 @@ then
     insert( new BadgeNotification($gameId,$playerId,'zero-impact'));
 end
 ```
-The bold lines are the most interesting: the first added badge to player 1 special badges, the second one send a notification in the system.
+In detail  `$bc.getBadgeEarned().add('zero-impact');` added badge to player 1 special badges, `insert( new BadgeNotification($gameId,$playerId,'zero-impact'));` send a notification in the system.
 
 To see the notification, the notification REST API may be used. For example:
 
