@@ -1,6 +1,3 @@
-<span>Console User Guide</span>
-===============================
-
 <span>The Gamification Engine is equipped with a Web console, where the games may be configured.</span>
 
 <span>When run locally, the web console is accessible through the following link</span>
