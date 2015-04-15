@@ -129,7 +129,7 @@ Calling the player state again, we will see
 
 So player 1 gained 5 green leaves points, 3 health points and “zero-impact” badge in special badge collection.
 
-How did he gain these points ? Let’s analyze an extract of greenPoints, constants, healthPoints and specialBadges rules, that are the rules involved in this.
+How did he gain these points ? Let’s analyze an extract of greenPoints, constants, healthPoints and _specialBadges_ rules, that are the rules involved in this.
 
 ```
 rule "update green points"
@@ -151,7 +151,7 @@ then
     update($pc);
 end
 ```
-In greenPoints rule when a data bikeDistance is found, green score of player 1 is incremented of green_walk_bike_points * distance points (green_walk_bike_points is a constant and its value is in rule constants).
+In greenPoints rule when a data _bikeDistance_ is found, green score of player 1 is incremented of green_walk_bike_points * distance points (green_walk_bike_points is a constant and its value is in rule constants).
 
 ```
 # GREEN BONUS
@@ -186,7 +186,7 @@ health_walk_points=10
 health_bike_points=3
 ```
 
-Let’s see how zero-impact badge is assigned in specialBadges rules
+Let’s see how zero-impact badge is assigned in _specialBadges_ rules
 
 ```
 rule "zero impact badge"
