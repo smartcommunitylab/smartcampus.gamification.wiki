@@ -44,7 +44,7 @@ Latest Binaries and sources of gamification engine are available here
 
 To start the engine run
 
-`java -jar game-engine.web.jar`
+`java -jar game-engine.web.jar --server.contextPath=/gamification`
 
 ### First run
 
