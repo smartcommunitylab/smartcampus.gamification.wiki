@@ -71,10 +71,6 @@ Classification task has following fields:
 *   **Point concept name**: point concept on which task will calculate the podium
 *   **Classification name**: name of the classification.
 
-**ATTENTION: if you decide to use one or more classification task instances remember to add to the game an action called _classification_. Otherwise task rules will never be applied.**
-
-
-
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen9.png)
 
 
