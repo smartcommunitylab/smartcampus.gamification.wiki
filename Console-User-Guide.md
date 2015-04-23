@@ -10,6 +10,7 @@ When run locally, the web console is accessible through the following link
 in console homepage you can find the list of your games.
 
 You can delete a game clicking the X button (after confirmation, as every delete operation in the console), view game details clicking on game name or create a new game clicking “_Add new game_” button.
+Near delete button there is the game monitor button which move to monitoring page. See [here](#game monitor) for details.
 
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen1.png)
@@ -75,3 +76,10 @@ Classification task has following fields:
 
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen10.png)
+
+## Game Monitor
+
+Game monitor presents the list of all game players. Every row presents player state data: total score and number of earned badges.
+In player state details there is the every single score, and the complete list of badges reached.
+
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen11.png)
