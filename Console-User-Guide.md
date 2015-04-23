@@ -10,7 +10,7 @@ When run locally, the web console is accessible through the following link
 in console homepage you can find the list of your games.
 
 You can delete a game clicking the X button (after confirmation, as every delete operation in the console), view game details clicking on game name or create a new game clicking “_Add new game_” button.
-Near delete button there is the game monitor button which move to monitoring page. See [here](#Game_Monitor) for details.
+Near delete button there is the game monitor button which move to monitoring page. See [here](#Game-Monitor) for details.
 
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen1.png)
