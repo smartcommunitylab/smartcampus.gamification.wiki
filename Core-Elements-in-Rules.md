@@ -225,7 +225,7 @@ end
 ```
 log(String message)
 ```
-It is an engine core function. Use it to log to console a message in a rule
+It is an engine core function. Use it to log to console a message in a rule.
 
 ### Usage
 
@@ -240,4 +240,66 @@ end
 
 ```
 ## insert
+
+```
+insert(Object o)
+```
+It is a Drools function. It permits to add an Object to the working memory of execution.
+An example can be add a new BadgeNotification to engine memory.
+Objects added to engine memory can be bind to variable or analyzed in condition part of the rule.
+
+### Usage
+
+```
+import eu.trentorise.game.notification.BadgeNotification;
+
+rule "10 point green badge"
+	salience -1000
+when
+    PointConcept(name == 'green leaves', score >= 10.0)
+    $bc : BadgeCollectionConcept(name == "green leaves", badgeEarned not contains '10-point-green')
+    Game( $gameId: id)
+    Player( $playerId : id)
+then
+	insert( new BadgeNotification($gameId,$playerId,'10-point-green'));
+end
+```
+
 ## update
+
+```
+update(Object o)
+```
+
+It is a Drools function. It updates an existing object present in the working memory of the engine.
+It is useful to trigger rules waiting for particular memory conditions.
+
+### Usage
+
+```
+rule "green p+r bonus"
+when
+    InputData(data['p+r'] == true) 
+    $pc : PointConcept(name == "green leaves")
+then
+	log("apply \'green p+r bonus\'");
+	$pc.setScore($pc.getScore() + green_pr_bonus);
+    update($pc);
+end
+
+rule "10 point green badge"
+when
+    PointConcept(name == 'green leaves', score >= 10.0)
+    $bc : BadgeCollectionConcept(name == "green leaves", badgeEarned not contains '10-point-green')
+    Game( $gameId: id)
+    Player( $playerId : id)
+then
+	log("apply \'10-point-green badge\'");
+	$bc.getBadgeEarned().add('10-point-green');
+	insert( new BadgeNotification($gameId,$playerId,'10-point-green'));
+	update( $bc );
+end
+
+```
+
+In this case update $pc is important because a badge rule can be trigger by new _green leaves_ score
