@@ -47,7 +47,7 @@ Commonly it's used in rule condition part to:
 * trigger specific rules ( `Action(id == 'init-data')` )
 
 ### Fields
-* id: action id
+* **id**: action id
 
 ### Usage
 
@@ -61,17 +61,72 @@ then
 	log("Action: " + $actionId);
 end
 ```
-InputData
-PointConcept
-BadgeCollectionConcept
+## InputData
+
+The object contains the map of parameters passed in execution.
+InputData is an `HashMap` native Java object that has `String` keys and `Object` values.
+It corresponds to `data` field of JSON body of the execution request
+
+### Fields
+
+Dynamic fields depending on parameters passed to execution.
+
+### Usage
+
+Sample of engine invocation
+
+```
+curl -i -X POST -H "Content-Type: application/json" -d "{\“gameId\": \“demo-game\”,\"userId\":\"1\",\"actionId\":\"save_itinerary\", \"data\":{\"bikeDistance\":1.0,\"bikeSharingMode\": true}}" http://localhost:8080/gengine/execute
+```
+
+Rule usage
+
+```
+rule "update green points"
+when
+    InputData( $bike : data["bikeDistance"], data["bikeSharingMode"] == true)
+    $pc : PointConcept(name == "green leaves")
+then
+	Double bike = Math.round($bike != null ? (Double) $bike : 0);
+	Integer greenBonus = 2;    
+        $pc.setScore($pc.getScore() + greenBonus * bike);
+        update($pc);
+        log("You gained " + (greenBonus * bike) + "green points");
+end
+
+```
+
+## PointConcept
+
+### Fields
 
 
-Classification
+### Usage
 
-CustomData
+## BadgeCollectionConcept
+
+### Fields
 
 
-Functions
+### Usage
+
+
+## Classification
+
+### Fields
+
+
+### Usage
+
+## CustomData
+
+### Fields
+
+
+### Usage
+
+
+# Functions
 
 log
 insert
