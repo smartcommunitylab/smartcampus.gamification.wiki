@@ -63,9 +63,9 @@ end
 ```
 ## InputData
 
-The object contains the map of parameters passed in execution.
+The object contains the map of parameters passed to execution.
 InputData is an `HashMap` native Java object that has `String` keys and `Object` values.
-It corresponds to `data` field of JSON body of the execution request
+It corresponds to `data` field of the JSON body of the execution request.
 
 ### Fields
 
