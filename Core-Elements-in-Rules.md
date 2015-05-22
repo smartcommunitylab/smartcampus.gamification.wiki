@@ -69,7 +69,7 @@ It corresponds to `data` field of the JSON body of the execution request.
 
 ### Fields
 
-Dynamic fields depending on parameters passed to execution.
+Arbitrary fields depending on parameters passed to execution.
 
 ### Usage
 
@@ -153,15 +153,91 @@ end
 ### Usage
 
 ## CustomData
+CustomData is an `HashMap<String,Object>`.
+Commonly it is used in rule to store custom information relative to a player.
+It is persisted in player state.
 
 ### Fields
 
+Arbitrary fields.
 
 ### Usage
 
+```
+rule "init customData"
+when
+    Action( $actionId: id == 'init-data')
+    $cd : CustomData(this["counter"] == null)
+then
+	$cd.put("counter",1000);
+	$cd.put("areas", new java.util.ArrayList<String>()); 
+	update($cd);	
+	log("Action: " + $actionId);
+end
+
+
+rule "edit areas"
+when
+    Action( id == 'add-area')
+    $cd : CustomData(this["areas"] != null, this["areas"] not contains 'area-51')
+then
+	java.util.List<String> areas = (java.util.List<String>) $cd.get("areas"); 
+	areas.add('area-51');
+	log('added area-51');
+	update($cd);
+end
+```
+
 ## BadgeNotification
+It's a type of notification. Use it to notification that a player earned a badge.
+BadgeNotification objects can be reads using relative REST API.
+
+### Fields
+* **gameId**: `String` representing the game ID.
+* **playerId**: `String` representing the player ID.
+* **badge**: `String` representing the badge earned by player.
+* **timestamp**: `long` representing timestamp of creation of the notification.
+
+### Usage
+
+```
+import eu.trentorise.game.notification.BadgeNotification;
+
+rule "10 point green badge"
+	salience -1000
+when
+    PointConcept(name == 'green leaves', score >= 10.0)
+    $bc : BadgeCollectionConcept(name == "green leaves", badgeEarned not contains '10-point-green')
+    Game( $gameId: id)
+    Player( $playerId : id)
+then
+	log("apply \'10-point-green badge\'");
+	$bc.getBadgeEarned().add('10-point-green');
+	insert( new BadgeNotification($gameId,$playerId,'10-point-green'));
+	update( $bc );
+end
+```
+
 # Functions
 
-log
-insert
-update
+## log
+
+```
+log(String message)
+```
+It is an engine core function. Use it to log to console a message in a rule
+
+### Usage
+
+```
+rule "10 point green badge"
+	salience -1000
+when
+    eval(true)
+then
+	log("Hello Game Engine !!");
+end
+
+```
+## insert
+## update
