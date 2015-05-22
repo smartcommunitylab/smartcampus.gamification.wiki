@@ -38,8 +38,29 @@ then
 end
 ```
 
-
 ##Action
+
+Action object contains the action trigger of the execution.
+
+Commonly it's used in rule condition part to:
+* get `actionId` that caused the game execution ( `Action( $actionId: id)` )
+* trigger specific rules ( `Action(id == 'init-data')` )
+
+### Fields
+* id: action id
+
+### Usage
+
+```
+rule "init customData"
+when
+    Action( $actionId: id == 'init-data')
+    $cd : CustomData(this["counter"] == null)
+then
+	$cd.put("counter",1000);	
+	log("Action: " + $actionId);
+end
+```
 InputData
 PointConcept
 BadgeCollectionConcept
