@@ -98,15 +98,24 @@ end
 
 ## PointConcept
 
-### Fields
+PointConcept describes the types of score you defined for the game.
+They are created during game definition and then used in rules.
 
+### Fields
+* **name**:
+* **score**:
+* **id**:
 
 ### Usage
 
 ## BadgeCollectionConcept
+BadgeCollectionConcept describes a container of badge created for the game.
+They are created during game definition and then used in rules.
 
 ### Fields
-
+* **name**:
+* **badgeEarned**:
+* **id**:
 
 ### Usage
 
