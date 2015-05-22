@@ -1,6 +1,7 @@
 * [Home](Home)
 * [Setup](Setup)
 * [Game model](Game model)
+* [Core Elements in Rules](Core Elements in Rules)
 * [Console User Guide](Console User Guide)
 * [Tutorial](Tutorial)
 * [Rule test environment](Rule test environment)
