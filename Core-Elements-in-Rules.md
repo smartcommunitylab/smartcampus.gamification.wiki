@@ -98,28 +98,53 @@ end
 
 ## PointConcept
 
-PointConcept describes the types of score you defined for the game.
+PointConcept describes the types of scores defined for the game.
 They are created during game definition and then used in rules.
+PointConcept are persisted in player state.
 
 ### Fields
-* **name**:
-* **score**:
-* **id**:
+* **name**: name or type of the score.
+* **score**: `Double` value representing the score gained by the player
+* **id**: (optional) `String` representing id of PointConcept
 
 ### Usage
 
+```
+rule "green p+r bonus"
+when
+    InputData(data['p+r'] == true) 
+    $pc : PointConcept(name == "green leaves")
+then
+	log("apply \'green p+r bonus\'");
+	$pc.setScore($pc.getScore() + green_pr_bonus);
+    update($pc);
+end
+```
 ## BadgeCollectionConcept
 BadgeCollectionConcept describes a container of badge created for the game.
 They are created during game definition and then used in rules.
+BadgeCollectionConcept are persisted in player state.
 
 ### Fields
-* **name**:
-* **badgeEarned**:
-* **id**:
+* **name**: name of badge collection
+* **badgeEarned**: a list of String representing the badges earned in this container
+* **id**: (optional) `String` representing container id
 
 ### Usage
 
-
+```
+rule "10 point green badge"
+when
+    PointConcept(name == 'green leaves', score >= 10.0)
+    $bc : BadgeCollectionConcept(name == "green leaves", badgeEarned not contains '10-point-green')
+    Game( $gameId: id)
+    Player( $playerId : id)
+then
+	log("apply \'10-point-green badge\'");
+	$bc.getBadgeEarned().add('10-point-green');
+	update( $bc );
+end
+```
 ## Classification
 
 ### Fields
@@ -134,7 +159,7 @@ They are created during game definition and then used in rules.
 
 ### Usage
 
-
+## BadgeNotification
 # Functions
 
 log
