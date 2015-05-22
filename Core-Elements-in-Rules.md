@@ -146,12 +146,31 @@ then
 end
 ```
 ## Classification
+Classification is an object inserted in engine working memory by a `ClassificationTask`.
+Use it to trigger a rule defining the action to execute when a classification is calculated by the task.
 
 ### Fields
-
+* **name**: `String` representing the classification name
+* **position**: `int` representing the position reached by the player in mentioned classification
+* **scoreType**: `String` representing the type of score on which classification has been calculated (green leaves, health,...).
 
 ### Usage
 
+```
+rule "final classification gold badge green"
+	salience -1000
+when
+	Classification( name == 'final classification green', position == 1)
+    Game( $gameId: id)
+    Player( $playerId : id)
+    $bc : BadgeCollectionConcept(name == "green leaves", badgeEarned not contains 'gold-medal-green')
+then
+	log("apply \'gold-medal-green badge\'");
+	$bc.getBadgeEarned().add('gold-medal-green');
+	insert( new BadgeNotification($gameId,$playerId,'gold-medal-green'));
+	update( $bc );
+end
+```
 ## CustomData
 CustomData is an `HashMap<String,Object>`.
 Commonly it is used in rule to store custom information relative to a player.
