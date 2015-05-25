@@ -6,7 +6,7 @@ Game object contains information about the game involved in the execution.
 
 Commonly it's used in rule condition part to get `gameId` value and use it in action part of rule.
 ### Fields
- * **id**: id of the game
+ * **id**: `String` representing id of the game
 
 ### Usage
 
@@ -25,7 +25,7 @@ Player object contains information about player involved in the execution.
 Commonly it's used in rule condition part to get `playerId` value and use it in action part of rule.
 
 ### Fields
-* **id**: id of the player
+* **id**: `String` representing id of the player
 
 ### Usage
 
@@ -47,7 +47,7 @@ Commonly it's used in rule condition part to:
 * trigger specific rules ( `Action(id == 'init-data')` )
 
 ### Fields
-* **id**: action id
+* **id**: `String` representing action id
 
 ### Usage
 
@@ -98,12 +98,12 @@ end
 
 ## PointConcept
 
-PointConcept describes the types of scores defined for the game.
-They are created during game definition and then used in rules.
+PointConcept describes a type of score defined for the game.
+It's created during game definition and then used in rules.
 PointConcept are persisted in player state.
 
 ### Fields
-* **name**: name or type of the score.
+* **name**: `String` value representing name or type of the score.
 * **score**: `Double` value representing the score gained by the player
 * **id**: (optional) `String` representing id of PointConcept
 
@@ -126,8 +126,8 @@ They are created during game definition and then used in rules.
 BadgeCollectionConcept are persisted in player state.
 
 ### Fields
-* **name**: name of badge collection
-* **badgeEarned**: a list of String representing the badges earned in this container
+* **name**: `String` representing name of badge collection
+* **badgeEarned**: a list of `String` representing the badges earned in this container
 * **id**: (optional) `String` representing container id
 
 ### Usage
@@ -147,7 +147,7 @@ end
 ```
 ## Classification
 Classification is an object inserted in engine working memory by a `ClassificationTask`.
-Use it to trigger a rule defining the action to execute when a classification is calculated by the task.
+Use it to trigger a rule that defines the action to execute when a classification is calculated by the task.
 
 ### Fields
 * **name**: `String` representing the classification name
@@ -172,7 +172,7 @@ then
 end
 ```
 ## CustomData
-CustomData is an `HashMap<String,Object>`.
+CustomData is an `Map<String,Object>`.
 Commonly it is used in rule to store custom information relative to a player.
 It is persisted in player state.
 
@@ -208,7 +208,7 @@ end
 ```
 
 ## BadgeNotification
-It's a type of notification. Use it to notification that a player earned a badge.
+It's a type of notification. Use it to notificate that a player earned a badge.
 BadgeNotification objects can be reads using relative REST API.
 
 ### Fields
@@ -265,7 +265,7 @@ insert(Object o)
 ```
 It is a Drools function. It permits to add an Object to the working memory of execution.
 An example can be add a new BadgeNotification to engine memory.
-Objects added to engine memory can be bind to variable or analyzed in condition part of the rule.
+Objects added to engine memory can be bind to variable or analyzed in condition part of a rule.
 
 ### Usage
 
