@@ -6,4 +6,5 @@
 * [Tutorial](Tutorial)
 * [Rule test environment](Rule test environment)
 * [REST API engine](REST API engine)
+* [REST API console](REST API console)
 * [Advanced options](Advanced options)
