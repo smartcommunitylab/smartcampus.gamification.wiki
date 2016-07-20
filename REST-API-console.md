@@ -551,8 +551,6 @@
 </tbody>
 </table>
 
-
-
 ## Add a badgecollection concept
 
 <table>
@@ -592,6 +590,176 @@
             ]
         }
     ]</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">sample</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+</tbody>
+</table>
+
+
+
+
+
+## Add a rule
+
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td align="left"><p><span class="c5">http method</span></p></td>
+<td align="left"><p><span class="c5">POST</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">url</span></p></td>
+<td align="left"><p><span>/game/{gameId}/rule/db</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">headers</span></p></td>
+<td align="left"><p><span class="c5">Content-Type: application/json</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">params</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">body sample</span></p></td>
+<td align="left"><p><span class="c5">
+
+    {
+        "content": "package eu.trentorise.game.model
+
+
+    global Integer green_walk_bike_points;
+    global Integer green_bus_train_points;
+    global Integer green_pr_bonus;
+    global Integer green_sustainable_bonus;
+
+    declare PRItinerary end
+
+
+    rule "update green points"
+    when
+        InputData( $bike : data["bikeDistance"], $walk : data["walkDistance"], $bus : data["busDistance"],$train : data["trainDistance"])
+        $pc : PointConcept(name == "green leaves")
+    then
+    	log("apply \'update green points\'");
+    	Double bike = $bike != null ? (Double) $bike : 0;
+    	Double walk = $walk != null ? (Double) $walk : 0;
+        Double bus = $bus != null ? (Double) $bus : 0;
+        Double train = $train != null ? (Double) $train : 0;
+
+    	Long dist1 = Math.round(bike + walk);
+    	//log("dist1 " + dist1);
+    	Long dist2 = Math.round(bus + train);
+        //log("dist2 " + dist2);
+        
+        $pc.setScore($pc.getScore() + green_walk_bike_points * dist1 + green_bus_train_points * dist2);
+        update($pc);
+    end
+
+    rule "green p+r bonus"
+    	salience 10
+    when
+        InputData(data['p+r'] == true) 
+        $pc : PointConcept(name == "green leaves")
+    then
+    	log("apply \'green p+r bonus\'");
+    	$pc.setScore($pc.getScore() + green_pr_bonus);
+        update($pc);
+        insert(new PRItinerary());
+    end
+
+    rule "green sustainable bonus"
+    	salience 1
+    when
+        InputData(data['sustainable'] == true)
+        //InputData(data['p+r'] == false)
+        not PRItinerary()
+        $pc : PointConcept(name == "green leaves")
+    then
+    	log("apply \'green sustainable bonus\'");
+    	$pc.setScore($pc.getScore() + green_sustainable_bonus);
+        update($pc);
+    end
+
+    ",
+        "name": "greenPoints"
+    }
+
+</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">response</span></p></td>
+<td align="left"><p><span class="c5">
+
+    {
+        "id": "56f2a73be4b0090bdacde8ba",
+        "content": "package eu.trentorise.game.model
+
+
+    global Integer green_walk_bike_points;
+    global Integer green_bus_train_points;
+    global Integer green_pr_bonus;
+    global Integer green_sustainable_bonus;
+
+    declare PRItinerary end
+
+
+    rule "update green points"
+    when
+        InputData( $bike : data["bikeDistance"], $walk : data["walkDistance"], $bus : data["busDistance"],$train : data["trainDistance"])
+        $pc : PointConcept(name == "green leaves")
+    then
+    	log("apply \'update green points\'");
+    	Double bike = $bike != null ? (Double) $bike : 0;
+    	Double walk = $walk != null ? (Double) $walk : 0;
+        Double bus = $bus != null ? (Double) $bus : 0;
+        Double train = $train != null ? (Double) $train : 0;
+
+    	Long dist1 = Math.round(bike + walk);
+    	//log("dist1 " + dist1);
+    	Long dist2 = Math.round(bus + train);
+        //log("dist2 " + dist2);
+        
+        $pc.setScore($pc.getScore() + green_walk_bike_points * dist1 + green_bus_train_points * dist2);
+        update($pc);
+    end
+
+    rule "green p+r bonus"
+    	salience 10
+    when
+        InputData(data['p+r'] == true) 
+        $pc : PointConcept(name == "green leaves")
+    then
+    	log("apply \'green p+r bonus\'");
+    	$pc.setScore($pc.getScore() + green_pr_bonus);
+        update($pc);
+        insert(new PRItinerary());
+    end
+
+    rule "green sustainable bonus"
+    	salience 1
+    when
+        InputData(data['sustainable'] == true)
+        //InputData(data['p+r'] == false)
+        not PRItinerary()
+        $pc : PointConcept(name == "green leaves")
+    then
+    	log("apply \'green sustainable bonus\'");
+    	$pc.setScore($pc.getScore() + green_sustainable_bonus);
+        update($pc);
+    end
+
+    ",
+        "name": "greenPoints"
+    }
+
+</span></p></td>
 </tr>
 <tr class="odd">
 <td align="left"><p><span class="c5">sample</span></p></td>
