@@ -1360,3 +1360,46 @@ n.a.
 </tr>
 </tbody>
 </table>
+
+## Validate a rule
+
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td align="left"><p><span class="c5">http method</span></p></td>
+<td align="left"><p><span class="c5">POST</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">url</span></p></td>
+<td align="left"><p><span>/console/rule/validate</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">headers</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">params</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">body sample</span></p></td>
+<td align="left"><p><span class="c5">
+/* my rule content*/
+</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">response</span></p></td>
+<td align="left"><p><span class="c5">
+List of error or empty list if rule is valid
+ </span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">sample</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+</tbody>
+</table>
