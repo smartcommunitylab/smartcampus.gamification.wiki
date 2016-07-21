@@ -1187,3 +1187,176 @@
 </tr>
 </tbody>
 </table>
+
+
+## Create a team
+
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td align="left"><p><span class="c5">http method</span></p></td>
+<td align="left"><p><span class="c5">POST</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">url</span></p></td>
+<td align="left"><p><span>/console/game/{gameId}/team</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">headers</span></p></td>
+<td align="left"><p><span class="c5">Content-Type: application/json</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">params</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">body sample</span></p></td>
+<td align="left"><p><span class="c5">
+{"playerId":"1000", "name":"my team", "members":["32323","3333","323k3k"]}
+</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">response</span></p></td>
+<td align="left"><p><span class="c5">n.a. </span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">sample</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+</tbody>
+</table>
+
+
+
+## Delete a team
+
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td align="left"><p><span class="c5">http method</span></p></td>
+<td align="left"><p><span class="c5">DELETE</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">url</span></p></td>
+<td align="left"><p><span>/console/game/{gameId}/team/{teamId}</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">headers</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">params</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">body sample</span></p></td>
+<td align="left"><p><span class="c5">
+n.a.
+</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">response</span></p></td>
+<td align="left"><p><span class="c5">n.a. </span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">sample</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+</tbody>
+</table>
+
+
+## Get teams of member
+
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td align="left"><p><span class="c5">http method</span></p></td>
+<td align="left"><p><span class="c5">GET</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">url</span></p></td>
+<td align="left"><p><span>/console/game/{gameId}/player/{playerId}/teams</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">headers</span></p></td>
+<td align="left"><p><span class="c5">Content-Type: application/json</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">params</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">body sample</span></p></td>
+<td align="left"><p><span class="c5">
+n.a.
+</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">response</span></p></td>
+<td align="left"><p><span class="c5">
+[{"playerId":"1000", "name":"my team", "members":["32323","3333","323k3k"]},{"playerId":"1111", "name":"team3", "members":["32323"]}]
+ </span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">sample</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+</tbody>
+</table>
+
+
+## Update team members
+
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td align="left"><p><span class="c5">http method</span></p></td>
+<td align="left"><p><span class="c5">POST</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">url</span></p></td>
+<td align="left"><p><span>/console/game/{gameId}/team/{teamId}/members</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">headers</span></p></td>
+<td align="left"><p><span class="c5">Content-Type: application/json</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">params</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">body sample</span></p></td>
+<td align="left"><p><span class="c5">
+"members":["32323","3333","323k3k"]
+</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">response</span></p></td>
+<td align="left"><p><span class="c5">
+n.a.
+ </span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">sample</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+</tbody>
+</table>
