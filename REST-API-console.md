@@ -967,3 +967,53 @@
 </table>
 
 
+## Delete a rule
+
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td align="left"><p><span class="c5">http method</span></p></td>
+<td align="left"><p><span class="c5">POST</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">url</span></p></td>
+<td align="left"><p><span>/console/game/{gameId}/task/del</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">headers</span></p></td>
+<td align="left"><p><span class="c5">Content-Type: application/json</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">params</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">body sample</span></p></td>
+<td align="left"><p><span class="c5"> {
+                "name": "week classification green",
+                "schedule":
+                {
+                    "cronExpression": "0 0/15 * * * *",
+                    "frequency": null
+                },
+                "itemsToNotificate": 1,
+                "itemType": "green leaves",
+                "classificationName": "week classification green"
+            }</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">response</span></p></td>
+<td align="left"><p><span class="c5"> n.a. </span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">sample</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+</tbody>
+</table>
+
+
