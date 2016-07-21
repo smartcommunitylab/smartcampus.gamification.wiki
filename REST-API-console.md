@@ -1394,7 +1394,7 @@ n.a.
 <tr class="even">
 <td align="left"><p><span class="c5">response</span></p></td>
 <td align="left"><p><span class="c5">
-List of error or empty list if rule is valid
+List of errors or empty list if rule is valid
  </span></p></td>
 </tr>
 <tr class="odd">
