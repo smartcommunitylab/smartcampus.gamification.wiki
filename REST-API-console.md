@@ -1066,3 +1066,124 @@
 </tbody>
 </table>
 
+
+## Create a player
+
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td align="left"><p><span class="c5">http method</span></p></td>
+<td align="left"><p><span class="c5">POST</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">url</span></p></td>
+<td align="left"><p><span>/console/game/{gameId}/player</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">headers</span></p></td>
+<td align="left"><p><span class="c5">Content-Type: application/json</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">params</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">body sample</span></p></td>
+<td align="left"><p><span class="c5"> {"playerId":"10915","gameId":"570bb8e2e4b0dc2975eb5e3c","state":{"BadgeCollectionConcept":[{"id":"1","name":"sustainable life","badgeEarned":[]},{"id":"1","name":"park and ride pioneer","badgeEarned":[]},{"id":"1","name":"recommendations","badgeEarned":[]},{"id":"1","name":"bike sharing pioneer","badgeEarned":[]},{"id":"1","name":"leaderboard top 3","badgeEarned":[]},{"id":"1","name":"bike aficionado","badgeEarned":[]},{"id":"1","name":"green leaves","badgeEarned":[]},{"id":"1","name":"public transport aficionado","badgeEarned":[]}],"PointConcept":[{"id":"1","name":"green leaves week 14","score":0.0},{"id":"1","name":"green leaves","score":0.0},{"id":"1","name":"green leaves week 12","score":0.0},{"id":"1","name":"green leaves week 5","score":0.0},{"id":"1","name":"green leaves week 18","score":0.0},{"id":"1","name":"green leaves week 2","score":0.0},{"id":"1","name":"green leaves week 9","score":0.0},{"id":"1","name":"green leaves week 3","score":0.0},{"id":"1","name":"green leaves week 19","score":0.0}]},"customData":{"ch_2bdc0467-06c8-4363-9b71-5979ec4d3439_counter":0}}</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">response</span></p></td>
+<td align="left"><p><span class="c5"> n.a. </span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">sample</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+</tbody>
+</table>
+
+
+
+## Delete a player
+
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td align="left"><p><span class="c5">http method</span></p></td>
+<td align="left"><p><span class="c5">DELETE</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">url</span></p></td>
+<td align="left"><p><span>/console/game/{gameId}/player/{playerId}</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">headers</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">params</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">body sample</span></p></td>
+<td align="left"><p><span class="c5"> n.a.</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">response</span></p></td>
+<td align="left"><p><span class="c5"> n.a. </span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">sample</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+</tbody>
+</table>
+
+## Update player custom data
+
+<table>
+<colgroup>
+<col width="50%" />
+<col width="50%" />
+</colgroup>
+<tbody>
+<tr class="odd">
+<td align="left"><p><span class="c5">http method</span></p></td>
+<td align="left"><p><span class="c5">PUT</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">url</span></p></td>
+<td align="left"><p><span>/console/game/{gameId}/player/{playerId}</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">headers</span></p></td>
+<td align="left"><p><span class="c5">Content-Type: application/json</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">params</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">body sample</span></p></td>
+<td align="left"><p><span class="c5">
+{"customData":{"ch_2bdc0467-06c8-4363-9b71-5979ec4d3439_counter":0}}
+</span></p></td>
+</tr>
+<tr class="even">
+<td align="left"><p><span class="c5">response</span></p></td>
+<td align="left"><p><span class="c5"> {"playerId":"10915","gameId":"570bb8e2e4b0dc2975eb5e3c","state":{"BadgeCollectionConcept":[{"id":"1","name":"sustainable life","badgeEarned":[]},{"id":"1","name":"park and ride pioneer","badgeEarned":[]},{"id":"1","name":"recommendations","badgeEarned":[]},{"id":"1","name":"bike sharing pioneer","badgeEarned":[]},{"id":"1","name":"leaderboard top 3","badgeEarned":[]},{"id":"1","name":"bike aficionado","badgeEarned":[]},{"id":"1","name":"green leaves","badgeEarned":[]},{"id":"1","name":"public transport aficionado","badgeEarned":[]}],"PointConcept":[{"id":"1","name":"green leaves week 14","score":0.0},{"id":"1","name":"green leaves","score":0.0},{"id":"1","name":"green leaves week 12","score":0.0},{"id":"1","name":"green leaves week 5","score":0.0},{"id":"1","name":"green leaves week 18","score":0.0},{"id":"1","name":"green leaves week 2","score":0.0},{"id":"1","name":"green leaves week 9","score":0.0},{"id":"1","name":"green leaves week 3","score":0.0},{"id":"1","name":"green leaves week 19","score":0.0}]},"customData":{"ch_2bdc0467-06c8-4363-9b71-5979ec4d3439_counter":0}} </span></p></td>
+</tr>
+<tr class="odd">
+<td align="left"><p><span class="c5">sample</span></p></td>
+<td align="left"><p><span class="c5">n.a.</span></p></td>
+</tr>
+</tbody>
+</table>
