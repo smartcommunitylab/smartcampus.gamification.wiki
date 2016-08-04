@@ -24,7 +24,7 @@
 </tr>
 <tr class="odd">
 <td align="left"><p><span class="c5">body sample</span></p></td>
-<td align="left"><p><span class="c5">{“gameId&quot;: “demo-game”, userId&quot;:&quot;1&quot;,&quot;actionId&quot;:&quot;save_itinerary&quot;, &quot;data&quot;:{&quot;bikeDistance&quot;:1.0}}</span></p></td>
+<td align="left"><p><span class="c5">{“gameId&quot;: “demo-game”, playerId&quot;:&quot;1&quot;,&quot;actionId&quot;:&quot;save_itinerary&quot;, &quot;data&quot;:{&quot;bikeDistance&quot;:1.0}}</span></p></td>
 </tr>
 <tr class="even">
 <td align="left"><p><span class="c5">response</span></p></td>
@@ -32,7 +32,7 @@
 </tr>
 <tr class="odd">
 <td align="left"><p><span class="c5">sample</span></p></td>
-<td align="left"><p><span class="c5">curl -i -X POST -H &quot;Content-Type: application/json&quot; -d &quot;{\“gameId\&quot;: \“demo-game\”,\&quot;userId\&quot;:\&quot;1\&quot;,\&quot;actionId\&quot;:\&quot;save_itinerary\&quot;, \&quot;data\&quot;:{\&quot;bikeDistance\&quot;:1.0}}&quot; http://localhost:8080/gengine/execute</span></p>
+<td align="left"><p><span class="c5">curl -i -X POST -H &quot;Content-Type: application/json&quot; -d &quot;{\“gameId\&quot;: \“demo-game\”,\&quot;playerId\&quot;:\&quot;1\&quot;,\&quot;actionId\&quot;:\&quot;save_itinerary\&quot;, \&quot;data\&quot;:{\&quot;bikeDistance\&quot;:1.0}}&quot; http://localhost:8080/gengine/execute</span></p>
 <p><span class="c5"><br />HTTP/1.1 200 OK</span></p>
 <p><span class="c5">Content-Length: 0</span></p>
 <p><span class="c5">Server: Jetty(8.1.15.v20140411)</span></p></td>
