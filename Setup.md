@@ -49,7 +49,7 @@ To start the engine run
 
 When engine is running you can access the administration console following the link
 
-[http://localhost:8080/consoleweb/](http://localhost:8080/consoleweb/)
+[http://localhost:8080/gamification/consoleweb/](http://localhost:8080/gamification/consoleweb/)
 
 Read the tutorial to learn how to use console [here](Tutorial).
 
