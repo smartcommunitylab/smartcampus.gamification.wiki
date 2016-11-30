@@ -37,10 +37,9 @@ This will produce the ready-to-use executable jar with embedded web server (in t
 
 ### Execution
 
-To run the engine, the executable jar should be built or downloaded.
+To run the engine, the executable jar should be built locally or downloaded here: [https://github.com/smartcommunitylab/smartcampus.gamification/releases/](https://github.com/smartcommunitylab/smartcampus.gamification/releases/).
 
-Latest Binaries and sources of gamification engine are available here
-[https://github.com/smartcommunitylab/smartcampus.gamification/releases/](https://github.com/smartcommunitylab/smartcampus.gamification/releases/)
+The releases page contains the latest binaries and sources of gamification engine.
 
 To start the engine run
 
