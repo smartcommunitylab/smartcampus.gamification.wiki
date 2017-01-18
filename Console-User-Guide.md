@@ -79,7 +79,11 @@ Classification task has following fields:
 
 ## Game Monitor
 
-Game monitor presents the list of all game players. Every row presents player state data: total score and number of earned badges.
+Game monitor presents the list of all game players. The page can be viewed from home page as shown below.
+
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen12.png)
+
+Every row presents player state data: total score and number of earned badges.
 In player state details there is the every single score, and the complete list of badges reached.
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen11.png)
