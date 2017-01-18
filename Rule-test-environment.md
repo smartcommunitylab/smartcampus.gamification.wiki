@@ -2,7 +2,7 @@ The `game-engine.test` module provides an environment to define and test own gam
 
 It's possible to test game rules ovveriding the abstract class `GameTest` and defining the its unimplemented methods.
 The methods to implement are:
-* initEnv(): this method it's possible to define a particular game scenario (such as a set of player states). This can be useful to test an aspect of a rule and its impact on game flow. Implemented the method empty to have a clean situation.
+* initEnv(): With this method it's possible to define a particular game scenario (such as a set of player states). This can be useful to test an aspect of a rule and its impact on game flow. Implemented the method empty to have a clean situation.
 * defineGame(): method to define the game.
 * defineExecData(List<ExecData> execList): use this method to simulate engine execution.
     To do this add `ExecData` elements to execList.
