@@ -27,4 +27,4 @@ protected class ExecData {
 * `public void assertionBadge(String gameId, List<String> values,
 			String playerId, String conceptName)`: assert a badge in `analyzeResult`
 
-Module provides a game test sample, `GreenGameTest`. Look to details
+Module provides a game test sample, `GreenGameTest`. It is a good reference point for details.
