@@ -27,4 +27,28 @@ protected class ExecData {
 * `public void assertionBadge(String gameId, List<String> values,
 			String playerId, String conceptName)`: assert a badge in `analyzeResult`
 
+`PointConceptStateHelper` provides some utility methods to create instances of PointConcept in a specific state (i.e. to put some score in the past period instances). Use it in `initEnv()` to setup specific player state scenario.
+The helper is provided by `PointConceptStateHelperFactory`.
+
+Snipper of use
+
+```
+ public void initEnv() {
+        Date moment = Date.from(
+                LocalDate.now().minusDays(5).atStartOfDay(ZoneId.systemDefault()).toInstant());
+
+        PointConceptStateHelper h =
+                helperFactory.instanceOf(GAME, "green leaves").setScoreInTime(moment, 5d);
+        moment = Date.from(
+                LocalDate.now().minusDays(3).atStartOfDay(ZoneId.systemDefault()).toInstant());
+        h.setScoreInTime(moment, 12d);
+        moment = Date.from(LocalDate.now().atStartOfDay(ZoneId.systemDefault()).toInstant());
+        h.setScoreInTime(moment, 13d);
+        savePlayerState(GAME, "gambit", Arrays.asList(h.build()));
+
+
+    }
+```
+
+
 Module provides a game test sample, `GreenGameTest`. It is a good reference point for details.
