@@ -10,9 +10,8 @@ The engine may be used in two modalities:
 
 The requirements to run gamification engine are the following:
 
-* oracle java 6 or higher (tested on 1.6.0\_45)
-    [http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-javase6-419409.html\#jdk-6u45-oth-JPR](http://www.oracle.com/technetwork/java/javase/downloads/java-archive-downloads-javase6-419409.html\#jdk-6u45-oth-JPR)
-*  mongodb v2.4 or higher (tested on version 2.4.8)
+* oracle java 8 (tested Java 8)
+*  mongodb v2.4 or higher (tested on version 3.6.2)
    [https://www.mongodb.org/downloads\#previous](https://www.mongodb.org/downloads\#previous)
 
 To access the sources, the git client is required:
@@ -64,5 +63,3 @@ You can access remotely to gamification engine connecting to smartcommunity cons
 To access the remote console you must:
 
 *  Ask for an account to SmartCommunity Lab
-* Visit the url [https://dev.smartcommunitylab.it/gamification/consoleweb/](https://dev.smartcommunitylab.it/gamification/consoleweb/)
-* Connect to web console using credentials received.
