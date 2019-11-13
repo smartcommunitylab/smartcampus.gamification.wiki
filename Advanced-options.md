@@ -3,7 +3,7 @@ The gamification engine configuration can be modified using the following proper
 name | default value | description
 --- | --- | ---
 --server.port | 8080 | HTTP server listening port
---spring.profiles.active | no-sec | the flag activates basic HTTP authentication on web console and engine REST API. Use value `sec` to activate security. <br> default user: <br>* name: ***sco_master*** <br>* password: ***GenGine.ADMIN*** <br>Users can be added and modifying `game-engine.web/src/main/resources/users.yml`
+--spring.profiles.active | no-sec | the flag activates basic HTTP authentication on web console and engine REST API. Use value `sec` to activate security. <br> default user: <br>* name: ***sco_master*** <br>* password: ***GenGine.ADMIN*** <br>Users can be added and modifying `game-engine.web/src/main/resources/users.yml`. <br>Use profile `platform` to activate Oauth 2.0 authentication
 --mongo.host | localhost | mongodb host
 --mongo.port | 27017 | mongodb port
 --mongo.dbname | gamification | mongodb database name
