@@ -10,4 +10,4 @@ name | default value | description
 --task.persistence.activate | true | this flag activates the persistence of game task state in mongodb to permit task restore if server crashes ***[useful in production mode]***
 --org.quartz.jobStore.addresses | localhost | mongodb host for task persistence database
 --org.quartz.jobStore.dbName | gamification_task_store | mongodb db name for task persistence database
---usersFile | | path of the users file.<br> If option isn't specified should be used default file `game-engine.web/src/main/resources/users.yml`
+--security.usersFile | | path of the users file.<br> If option isn't specified should be used default file `game-engine.web/src/main/resources/users.yml`
