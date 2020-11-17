@@ -1,8 +1,8 @@
 
 Available setup:
 
-* as a standalone Web application.
-* using Docker.
+* standalone
+* docker
 
 
 ## Standalone installation
