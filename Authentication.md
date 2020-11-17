@@ -8,6 +8,17 @@ To activate the Basic authentication run the gamification-engine with the `sec` 
 
 `java -jar game-engine.web.jar  --spring.profiles.active=sec  --server.servlet.context-path=/gamification`
 
+Authentication users can be configured into the internal file [game-engine.web/src/main/resources/users.yml](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/game-engine.web/src/main/resources/users.yml)
+
+or you can provide an external file (following the `users.yml` format) configuring the file path in [game-engine.web/src/main/resources/application.yml](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/game-engine.web/src/main/resources/application.yml)
+
+```
+...
+...
+usersFile: ${USERS_FILE:}
+```
+
+
 
 # OAuth2 Authentication
 
