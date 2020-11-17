@@ -1,65 +1,74 @@
 
-The engine may be used in two modalities:
+Available setup:
 
-* as a standalone Web application deployed on your own infrastructure. See “Installation” section on how the engine may be build from sources or installed from binary.
-* as a Software-as-a-Service deployed on the SmartCommunity Open Service platform. To access the engine in this modality, the credentials should be requested. See “SmartCommunity Gamification SaaS” section on details regarding this modality.
+* as a standalone Web application.
+* using Docker.
 
-## Installation
+
+## Standalone installation
 
 ### Requirements
 
-The requirements to run gamification engine are the following:
-
-* oracle java 8 (tested Java 8)
-*  mongodb v2.4 or higher (tested on version 3.6.2)
-   [https://www.mongodb.org/downloads\#previous](https://www.mongodb.org/downloads\#previous)
-
-To access the sources, the git client is required:
-
-[http://git-scm.com/](http://git-scm.com/)
-
-To compile from sources
-
-* apache maven 3 or higher (tested on 3.0.4)
-    [http://archive.apache.org/dist/maven/maven-3/3.0.4/](http://archive.apache.org/dist/maven/maven-3/3.0.4/)
-
+* jdk8+(tested Java 8)
+* mongodb v2.6+ (tested on version 3.6.2)
+* git client
+* Apache maven 3+ (tested on 3.3.x)
+* bower 1.7+
+  
 ### Build
 
 1. Clone the sources:  
     `git checkout https://github.com/smartcommunitylab/smartcampus.gamification.git`
-2. build core with Apache Maven (from the smartcampus.gamification/game-engine.core):  
+2. Go to folder `game-engine.web/src/main/resources/consoleweb-assets`
+3. run `bower install`
+4. build core with Apache Maven (from the smartcampus.gamification/game-engine.core):  
     `mvn install`
-3.  build web app with Apache Maven (from the smartcampus.gamification/game-engine.web):  
+5. build web app with Apache Maven (from the smartcampus.gamification/game-engine.web):  
     `mvn package`
 
 This will produce the ready-to-use executable jar with embedded web server (in the game-engine.web/target folder).
 
 ### Execution
 
-To run the engine, the executable jar should be built locally or downloaded here: [https://github.com/smartcommunitylab/smartcampus.gamification/releases/](https://github.com/smartcommunitylab/smartcampus.gamification/releases/).
-
-The releases page contains the latest binaries and sources of gamification engine.
-
-To start the engine run
+Run
 
 `java -jar game-engine.web.jar --server.contextPath=/gamification`
 
-### First run
-
-When engine is running you can access the administration console following the link
-
-[http://localhost:8080/gamification/consoleweb/](http://localhost:8080/gamification/consoleweb/)
+and access to the administration console [http://localhost:8080/gamification/consoleweb/](http://localhost:8080/gamification/consoleweb/)
 
 Read the tutorial to learn how to use console [here](Tutorial).
 
+## Docker installation
 
+### Requirements
 
-You can invoke operations on engine use its REST API interface. (for details [here](REST API engine))
+* docker > 1.18
+* docker-compose > 1.25.0
+   
 
-## SmartCommunity Gamification SaaS
+You can find configurations into [gamification.env](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/gamification.env).
 
-You can access remotely to gamification engine connecting to smartcommunity console.
+### Setup BASIC AUTH security
 
-To access the remote console you must:
+1. Copy `run-configs/users.yml` where you want (ex: `/your-path/users.yml`)
+2. Open `/your-path/users.yml` and modify `username` and `password`
+3. In `gamification.env` modify `SPRING_PROFILE` to `sec`
+4. In `gamification.env` modify `USERS_FILE` to `/app/config/users.yml`
+5. In `docker-compose.yml` modify `volumes` as:
+```
+ volumes:
+   - ./logs:/app/game-engine.web/logs
+   - /your-path:/app/config
+```
 
-*  Ask for an account to SmartCommunity Lab
+### Run
+
+1. run `sudo COMPOSE_DOCKER_CLI_BUILD=1 DOCKER_BUILDKIT=1 docker-compose up` from the root folder.
+
+**NOTE**
+* gamification-engine will be up and running on host port **8010** 
+* administration console is available at url **http://localhost:8010/gamification/consoleweb/**
+* APIs can be invoked using the url prefix **http://localhost:8010/gamification**
+* APIs are protected with the user you put in file `users.yml`
+* mongodb container exposes to host port **50000** to inspect the data inside
+* gamification-engine exposes a JMX connection on host port **7777**
