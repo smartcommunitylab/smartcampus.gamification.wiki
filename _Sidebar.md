@@ -4,6 +4,7 @@
 * [Game model](Game-model)
 * [Core Elements in Rules](Core-Elements-in-Rules)
 * [Console User Guide](Console-User-Guide)
+* [REST APIs](REST API)
 * [Tutorial](Tutorial)
 * [Rule test environment](Rule-test-environment)
 * [Advanced options](Advanced-options)
