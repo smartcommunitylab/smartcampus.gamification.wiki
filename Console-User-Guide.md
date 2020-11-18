@@ -63,7 +63,7 @@ Actions page show the list of actions bound to the game with the possibility to 
 
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen6.png)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-6-2020.png)
 
 ### Game Rules
 
@@ -73,26 +73,50 @@ A rule have a name and the content. System will provide a syntax validation befo
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-7-2020.jpg)
 
+### Levels 
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-8-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-9-2020.jpg)
+TBD
 
-### Game Tasks
+### Leaderboards
 
-Task page presents the list of active tasks with buttons to create a new task, edit or delete it.
+Leaderboards page presents the list of active leaderboards for the game.
+It is possible to create, delete or edit a leaderboard.
+There are two types of leaderboards:
+* incremental,
+* general.
 
-Actually you can create only task of classification.
 
-Classification task has following fields:
+#### Incremental Leaderboard
 
+An incremental leaderboard is bound to a period defined for a PointConcept.
+The definition of the period regulates the trigger and content of these leaderboard.
 
-*   **Name**: name of the task
+Leaderboard fields:
+* Name: name of the task,
+* Point concept name: the score used to calculate the leaderboard,
+* Period name: period used to define the temporal leaderboard duration,
+* Number elements in classification: how many positions in your podium are rewarded though event rule trigger,
+* Classification name: event name to trigger a particular rule.
+* Delay: delay the trigger of a leaderboard (optional).
+
 *   **Cron expression**: task schedule is represent by a linux cron expression (some examples here [http://www.quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger](http://www.quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger))
-*   **Number elements in classification**: how many positions there are in your podium
-*   **Point concept name**: point concept on which task will calculate the podium
-*   **Classification name**: name of the classification.
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen9.png)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-10-2020.jpg)
 
+#### General Leaderboard
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen10.png)
+A general leaderboard is calculated on the total score of a PointConcept.
+
+Leaderboard fields:
+* Name: name of the task,
+* Point concept name: the score used to calculate the leaderboard,
+* Cron expression: task schedule is represent by a linux cron expression (some examples here [http://www.quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger](http://www.quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger))
+* Number elements in classification: how many positions in your podium are rewarded though event rule trigger,
+* Classification name: event name to trigger a particular rule.
+* Delay: delay the trigger of a leaderboard (optional).
+
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-11-2020.png)
 
 ## Game Monitor
 
