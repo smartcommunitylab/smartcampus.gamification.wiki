@@ -31,12 +31,31 @@ You can create a new game inserting the name and eventually configure some setti
 
 As default, when you open game details, concepts page is selected. The page  presents a tab menu of existing concept types (point, badge collection and challenge models). Navigating the tabs you can see the list of concept types created, create a new one or delete it.
 
-
+#### PointConcept
+You can configure periods for `PointConcept`.
+A period has:
+* a label to identificate it,
+* a start date (optional),
+* an end date (optional), 
+* a duration (in days),
+* a capacity: how many period instances should be stored (optional).
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-3-2020.jpg)
 
+#### BadgeCollectionConcept
+
+A `BadgeCollection` is a container for a category of badges.
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-4-2020.jpg)
+
+#### Challenge Model
+
+A `ChallengeModel` represents a template for a challenge type.
+For every model it's possible to configure:
+* the name of the model
+* a list of fields that define the challenge.
+
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-5-2020.jpg)
 
 ### Game Actions
 
