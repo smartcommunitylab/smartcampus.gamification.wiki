@@ -18,9 +18,9 @@ or you can provide an external file (following the `users.yml` format) configuri
 usersFile: ${USERS_FILE:}
 ```
 
-
-
 # OAuth2 Authentication
+
+Currently gamification engine doesn't support the Client Credentials Flow.
 
 To activate the OAuth2 authentication run the gamification-engine with the `platform` profile
 
