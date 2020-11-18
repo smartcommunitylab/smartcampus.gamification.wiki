@@ -16,14 +16,14 @@ You can:
 * monitoring the game
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-1-2020.png)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-1-2020.jpg)
 
 You can create a new game inserting the name and eventually configure some settings:
 * an expiration date for the game.
 * if game accepts hidden challenge, it is possible to configure a date to disclosure them.
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-2-2020.png)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-2-2020.jpg)
 
 ## Game Details
 
@@ -33,10 +33,10 @@ As default, when you open game details, concepts page is selected. The page  pre
 
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-3-2020.png)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-3-2020.jpg)
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-4-2020.png)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-4-2020.jpg)
 
 ### Game Actions
 
