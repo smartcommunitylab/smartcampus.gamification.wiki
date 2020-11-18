@@ -63,7 +63,7 @@ Actions page show the list of actions bound to the game with the possibility to 
 
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-6-2020.png)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-6-2020.jpg)
 
 ### Game Rules
 
