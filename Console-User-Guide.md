@@ -63,22 +63,16 @@ Actions page show the list of actions bound to the game with the possibility to 
 
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen5.png)
-
-
-
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen6.png)
 
 ### Game Rules
 
-Rules page presents the list of rules created. You have the possibility to insert a new rule, edit or delete it.
-A rule can have a name (if you not insert it, the system will create automatically one) and a mandatory content. System will provide a syntax validation before insert it, it will show a list of occurred errors.
+Rules page presents the list of game rules. You have the possibility to insert a new rule, edit or delete it.
+A rule have a name and the content. System will provide a syntax validation before insert it, it will show a list of occurred errors.
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen7.png)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-7-2020.jpg)
 
-
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen8.png)
 
 ### Game Tasks
 
