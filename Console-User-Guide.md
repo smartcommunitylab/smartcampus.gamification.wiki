@@ -132,15 +132,21 @@ Leaderboard fields:
 
 ## Game Monitor
 
-Game monitor presents the list of all game players. The page can be viewed from home page as shown below.
+Game monitor is accessible from the game box in the console homepage.
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen12.png)
 
-Every row presents player state data: total score and number of earned badges.
-In player state details there is the every single score, and the complete list of badges reached.
+Game monitor presents the list of the all players in the game and the possibility to filter the list by playerId.
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-12-2020.jpg)
+
+It's presented the complete state for every player
+
+
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-13-2020.jpg)
+
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-14-2020.jpg)
+
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-15-2020.jpg)
+
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-16-2020.jpg)
