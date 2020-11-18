@@ -3,7 +3,7 @@ The Gamification Engine is equipped with a Web console, where the games may be c
 When run locally, the web console is accessible through the following link
 
 
-[http://localhost:8080/consoleweb/](http://localhost:8080/consoleweb/)
+[http://localhost:8010/gamification/consoleweb/](http://localhost:8010/gamification/consoleweb/)
 
 ## Games
 
