@@ -74,9 +74,23 @@ A rule have a name and the content. System will provide a syntax validation befo
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-7-2020.jpg)
 
 ### Levels 
+
+It's possible to define multiple levels for a game.
+A level is calculated on a PointConcept and it contains a set of thresholds.
+
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-8-2020.jpg)
+
+
+When a player reach a level threshold can be reward with some inventory items.
+These items can be configured accessing the advanced settings.
+
+It's possible to define:
+* choices: it's the number of inventory items a player can activate,
+* available models: a set of inactive items gained by the player, 
+* active models: a player can be reward with a set of immediately active items.
+
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-9-2020.jpg)
-TBD
+
 
 ### Leaderboards
 
@@ -100,8 +114,6 @@ Leaderboard fields:
 * Classification name: event name to trigger a particular rule.
 * Delay: delay the trigger of a leaderboard (optional).
 
-*   **Cron expression**: task schedule is represent by a linux cron expression (some examples here [http://www.quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger](http://www.quartz-scheduler.org/documentation/quartz-1.x/tutorials/crontrigger))
-
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-10-2020.jpg)
 
 #### General Leaderboard
@@ -116,7 +128,7 @@ Leaderboard fields:
 * Classification name: event name to trigger a particular rule.
 * Delay: delay the trigger of a leaderboard (optional).
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-11-2020.png)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-11-2020.jpg)
 
 ## Game Monitor
 
