@@ -1,3 +1,6 @@
-API are documented using Swagger at following link
+API are documented using Swagger.
 
-https://tn.smartcommunitylab.it/gamification2/swagger-ui.html
+Run the gamification-engine e follow this link
+
+[http://localhost:8010/gamification/swagger-ui.html](http://localhost:8010/gamification/swagger-ui.html)
+
