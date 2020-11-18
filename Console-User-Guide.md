@@ -140,7 +140,14 @@ Game monitor presents the list of the all players in the game and the possibilit
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-12-2020.jpg)
 
-It's presented the complete state for every player
+It's presented the complete state for every player:
+* PointConcept with relative total scores and scores of defined periods,
+* gained badges,
+* levels,
+* inventory,
+* challenges (single and group) assigned to the player,
+* game custom data.
+
 
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-13-2020.jpg)
