@@ -7,32 +7,36 @@ When run locally, the web console is accessible through the following link
 
 ## Games
 
-in console homepage you can find the list of your games.
+Console homepage shows the list of your games.
 
-You can delete a game clicking the X button (after confirmation, as every delete operation in the console), view game details clicking on game name or create a new game clicking “_Add new game_” button.
-Near delete button there is the game monitor button which move to monitoring page. See _Game Monitor_ section for details.
+You can:
+* delete a game clicking the X button (after confirmation, as every delete operation in the console), 
+* view game details clicking on game name,
+* create a new game clicking “_Add new game_” button.
+* monitoring the game
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen1.png)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-1-2020.png)
 
-You can create a new game inserting the name and eventually an expiration date for it.
+You can create a new game inserting the name and eventually configure some settings:
+* an expiration date for the game.
+* if game accepts hidden challenge, it is possible to configure a date to disclosure them.
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen2.png)
+
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-2-2020.png)
 
 ## Game Details
 
-Game details presents on the left the menu of game components and on the right the page of selected component.
-
 ### Game Concepts
 
-As default, when you open game details, concepts page is selected. The page  presents a tab menu of existing concept types (point and badge collection). Navigating the tabs you can see the list of concept types created, create a new one or delete it.
+As default, when you open game details, concepts page is selected. The page  presents a tab menu of existing concept types (point, badge collection and challenge models). Navigating the tabs you can see the list of concept types created, create a new one or delete it.
 
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen3.png)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-3-2020.png)
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen4.png)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-4-2020.png)
 
 ### Game Actions
 
