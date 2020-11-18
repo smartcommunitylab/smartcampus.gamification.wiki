@@ -32,9 +32,9 @@ This will produce the ready-to-use executable jar with embedded web server (in t
 
 Run
 
-`java -jar game-engine.web.jar --server.contextPath=/gamification`
+`java -jar game-engine.web.jar`
 
-and access to the administration console [http://localhost:8080/gamification/consoleweb/](http://localhost:8080/gamification/consoleweb/)
+and access to the administration console [http://localhost:8010/gamification/consoleweb/](http://localhost:8010/gamification/consoleweb/)
 
 Read the tutorial to learn how to use console [here](Tutorial).
 
