@@ -47,11 +47,11 @@ Every leaderboard is bound to a `PointConcept` defined in the game.
 It’s possible to generate an internal action for a leaderboard and provide a name for trigger the right rules in the ruleset ( example: a weekly leaderboard can trigger an engine action to assign the leaderboard badges for the N players on the top)
 
 The leaderboards can be: 
-    • general, bound to the total score of the relative `PointConcept`,
-    • incremental, bound to a particular period of the relative `PointConcept`.
+* general, bound to the total score of the relative `PointConcept`,
+* incremental, bound to a particular period of the relative `PointConcept`.
 
 ## Game Settings
 
 Available configurations:
-  • Game expiration: it’s possible to define a deadline for the game
-  • Challenge visibility: it’s possible to define a disclosure date for challenges assigned as hidden.
+* Game expiration: it’s possible to define a deadline for the game
+* Challenge visibility: it’s possible to define a disclosure date for challenges assigned as hidden.
