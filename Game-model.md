@@ -53,5 +53,5 @@ The leaderboards can be:
 ## Game Settings
 
 Available configurations:
-* Game expiration: it’s possible to define a deadline for the game
+* Game expiration: it’s possible to define a deadline for the game.
 * Challenge visibility: it’s possible to define a disclosure date for challenges assigned as hidden.
