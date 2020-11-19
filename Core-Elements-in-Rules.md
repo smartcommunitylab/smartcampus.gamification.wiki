@@ -88,9 +88,9 @@ when
     $pc : PointConcept(name == "green leaves")
 then
 	Double bike = Math.round($bike != null ? (Double) $bike : 0);
-	Integer greenBonus = 2;    
-        $pc.setScore($pc.getScore() + greenBonus * bike);
-        update($pc);
+	Integer greenBonus = 2;
+        Dobule newScore = $pc.getScore() + greenBonus * bike;    
+        modify($pc) { setScore(newScore) }
         log("You gained " + (greenBonus * bike) + "green points");
 end
 
@@ -116,8 +116,8 @@ when
     $pc : PointConcept(name == "green leaves")
 then
 	log("apply \'green p+r bonus\'");
-	$pc.setScore($pc.getScore() + green_pr_bonus);
-    update($pc);
+        double newScore = $pc.getScore() + green_pr_bonus;
+        modify($pc) { setScore(newScore) }
 end
 ```
 ## BadgeCollectionConcept
@@ -302,8 +302,8 @@ when
     $pc : PointConcept(name == "green leaves")
 then
 	log("apply \'green p+r bonus\'");
-	$pc.setScore($pc.getScore() + green_pr_bonus);
-    update($pc);
+        double newScore = $pc.getScore() + green_pr_bonus;
+        modify($pc) { setScore(newScore) }
 end
 
 rule "10 point green badge"
@@ -314,8 +314,8 @@ when
     Player( $playerId : id)
 then
 	log("apply \'10-point-green badge\'");
-	$bc.getBadgeEarned().add('10-point-green');
-	insert( new BadgeNotification($gameId,$playerId,'10-point-green'));
+ 	$bc.getBadgeEarned().add('10-point-green');
+	 insert( new BadgeNotification($gameId,$playerId,'10-point-green'));
 	update( $bc );
 end
 
