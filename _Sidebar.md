@@ -1,6 +1,7 @@
 * [Home](Home)
 * [Setup](Setup)
 * [Setup authentication](Authentication)
+* [Integrations](Integrations)
 * [Game model](Game-model)
 * [Core Elements in Rules](Core-Elements-in-Rules)
 * [Console User Guide](Console-User-Guide)
