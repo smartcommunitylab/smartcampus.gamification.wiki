@@ -2,6 +2,7 @@
 * [Setup](Setup)
 * [Setup authentication](Authentication)
 * [Integrations](Integrations)
+* [Engine Tasks](Engine-Tasks)
 * [Game model](Game-model)
 * [Core Elements in Rules](Core-Elements-in-Rules)
 * [Console User Guide](Console-User-Guide)
