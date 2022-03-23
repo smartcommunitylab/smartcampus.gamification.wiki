@@ -9,7 +9,7 @@ Available setup:
 
 ### Requirements
 
-* jdk8+(tested Java 8)
+* jdk11(tested Java 11.0.5)
 * mongodb v2.6+ (tested on version 3.6.2)
 * git client
 * Apache maven 3+ (tested on 3.3.x)
