@@ -10,7 +10,7 @@ Available setup:
 ### Requirements
 
 * jdk11(tested Java 11.0.5)
-* mongodb v2.6+ (tested on version 3.6.2)
+* mongodb v2.6+ (tested on version 5.0.5)
 * git client
 * Apache maven 3+ (tested on 3.3.x)
 * bower 1.7+
