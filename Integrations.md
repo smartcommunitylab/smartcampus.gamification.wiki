@@ -21,8 +21,4 @@ rabbitmq.user=${RABBITMQ_USER:user}
 rabbitmq.password=${RABBITMQ_PASSWORD:password}
 rabbitmq.pngExchangeName=${RABBITMQ_PNGEXCHANGENAME:ge-notifications}
 rabbitmq.pngRoutingKeyPrefix=${RABBITMQ_PNGROUTINGKEYPREFIX:game}
-# comma separated list
-rabbitmq.gameIds=${RABBITMQ_GAMEIDS:}
 ```
-In details `rabbitmq.gameIds` should contain the list of `gameId`s for which activate the RabbitMQ notification feature.
-The RabbitMQ notification mechanism is parallel to the internal one.
