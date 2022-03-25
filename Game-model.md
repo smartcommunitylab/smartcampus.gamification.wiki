@@ -55,3 +55,9 @@ The leaderboards can be:
 Available configurations:
 * Game expiration: it’s possible to define a deadline for the game.
 * Challenge visibility: it’s possible to define a disclosure date for challenges assigned as hidden.
+
+## Notification Settings
+
+Every time a change occur in the score of selected 'PointConcept', it will be notified on event bus.
+
+* NotifyPCName: holds the value of selected 'PointConcept'to be notified
