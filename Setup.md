@@ -17,6 +17,7 @@ Available setup:
   
 ### Build
 
+### BackEnd.
 1. Clone the sources:  
     `git checkout https://github.com/smartcommunitylab/smartcampus.gamification.git`
 2. build core with Apache Maven (from the smartcampus.gamification/game-engine.core):  
@@ -26,13 +27,21 @@ Available setup:
 
 This will produce the ready-to-use executable jar with embedded web server (in the game-engine.web/target folder).
 
+### FrontEnd.
+1. build React-Admin front end Gamification console with NPM package manager (from the smartcampus.gamification/gamification-frontend):  
+    `npm i`
+
 ### Execution
 
-Run
+Run the backend server.
 
 `java -jar game-engine.web.jar`
 
-and access to the administration console [http://localhost:8010/gamification/consoleweb/](http://localhost:8010/gamification/consoleweb/)
+Run the front end console by running (from the smartcampus.gamification/gamification-frontend):
+
+`npm start`
+
+the command will launch the administration console
 
 Read the tutorial to learn how to use console [here](Tutorial).
 
