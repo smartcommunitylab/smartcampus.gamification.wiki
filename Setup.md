@@ -19,11 +19,9 @@ Available setup:
 
 1. Clone the sources:  
     `git checkout https://github.com/smartcommunitylab/smartcampus.gamification.git`
-2. Go to folder `game-engine.web/src/main/resources/consoleweb-assets`
-3. run `bower install`
-4. build core with Apache Maven (from the smartcampus.gamification/game-engine.core):  
+2. build core with Apache Maven (from the smartcampus.gamification/game-engine.core):  
     `mvn install`
-5. build web app with Apache Maven (from the smartcampus.gamification/game-engine.web):  
+3. build web app with Apache Maven (from the smartcampus.gamification/game-engine.web):  
     `mvn package`
 
 This will produce the ready-to-use executable jar with embedded web server (in the game-engine.web/target folder).
