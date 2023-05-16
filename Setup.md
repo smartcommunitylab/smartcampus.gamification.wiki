@@ -43,7 +43,7 @@ Run the front end console by running (from the smartcampus.gamification/gamifica
 
 the command will launch the administration console
 
-Read the tutorial to learn how to use console [here](Tutorial).
+Read the tutorial to learn how to use console [here](https://github.com/smartcommunitylab/smartcampus.gamification/wiki/Console-User-Guide).
 
 ## Docker installation
 
