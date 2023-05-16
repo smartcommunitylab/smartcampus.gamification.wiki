@@ -13,6 +13,7 @@ Available setup:
 * mongodb v2.6+ (tested on version 5.0.5)
 * git client
 * Apache maven 3+ (tested on 3.3.x)
+* Node js (v 14.15.0)
   
 ### Build
 
