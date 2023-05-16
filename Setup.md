@@ -74,7 +74,7 @@ You can find configurations into [gamification.env](https://github.com/smartcomm
 
 **NOTE**
 * gamification-engine will be up and running on host port **8010** 
-* administration console is available at url **http://localhost:8010/gamification/consoleweb/**
+* administration console is available at url **http://localhost:3000/#game**
 * APIs can be invoked using the url prefix **http://localhost:8010/gamification**
 * APIs are protected with the user you put in file `users.yml`
 * mongodb container exposes to host port **50000** to inspect the data inside
