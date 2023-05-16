@@ -24,15 +24,26 @@ You can create a new game uploading the json file:
 
 You can export the existing games to json file.
 
-Cliking onf "_Manage_" button will this will open the landing page of game configuration.
+Clicking on "_Manage_" button will open the landing page of game configuration.
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-3-2023.jpg)
 
+One can edit the game settings using '_EDIT GAME_' link.
+
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-3.1-2023.jpg)
+
+Following parameters can be configured.
+* an expiration date for the game.
+* if game accepts hidden challenge, it is possible to configure a date to disclosure them.
+* using CRON expression, one can schedule the start time of 'auto challenge choice' task. More details in task section
+* delete the game.
+
+
 ## Game Details
 
-### Game Concepts
+### Point Concepts
 
-As default, when you open game details, concepts page is selected. The page  presents a tab menu of existing concept types (point, badge collection and challenge models). Navigating the tabs you can see the list of concept types created, create a new one or delete it.
+The 'Point Concept' menu presents a list of existing concept. One create a new one or delete it.
 
 #### PointConcept
 You can configure periods for `PointConcept`.
@@ -57,7 +68,7 @@ A `Badges` menu item is a container for a category of badges. One has the possib
 
 #### Challenge Model
 
-A `ChallengeModel` represents a template for a challenge type.
+A `ChallengeModels` represents a template for a challenge type.
 For every model it's possible to configure:
 * the name of the model
 * a list of fields that define the challenge.
@@ -68,15 +79,12 @@ For every model it's possible to configure:
 
 Actions page show the list of actions bound to the game with the possibility to create a new action or delete it.
 
-
-
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-8-2023.jpg)
 
 ### Game Rules
 
 Rules page presents the list of game rules. You have the possibility to insert a new rule, edit or delete it.
 A rule have a name and the content. System will provide a syntax validation before insert it, it will show a list of occurred errors.
-
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-9-2023.jpg)
 
@@ -87,8 +95,7 @@ A level is calculated on a PointConcept and it contains a set of thresholds.
 
 ![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-10-2023.jpg)
 
-
-When a player reach a level threshold can be reward with some inventory items.
+When a player reach a level threshold, he can be rewarded with some inventory items.
 These items can be configured accessing the advanced settings.
 
 It's possible to define:
@@ -101,7 +108,7 @@ It's possible to define:
 
 ### Leaderboards
 
-Leaderboards page presents the list of active leaderboards for the game.
+Tasks menu presents the list of active leaderboards for the game.
 It is possible to create, delete or edit a leaderboard.
 There are two types of leaderboards:
 * incremental,
