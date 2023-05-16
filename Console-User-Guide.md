@@ -43,13 +43,17 @@ A period has:
 * a duration (in days),
 * a capacity: how many period instances should be stored (optional).
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-3-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-4-2023.jpg)
+
+One can create and delete point concept.
+
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-5-2023.jpg)
 
 #### BadgeCollectionConcept
 
-A `BadgeCollection` is a container for a category of badges.
+A `Badges` menu item is a container for a category of badges. One has the possibility to create and delete badges.
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-4-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-6-2023.jpg)
 
 #### Challenge Model
 
@@ -58,7 +62,7 @@ For every model it's possible to configure:
 * the name of the model
 * a list of fields that define the challenge.
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-5-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-7-2023.jpg)
 
 ### Game Actions
 
@@ -66,7 +70,7 @@ Actions page show the list of actions bound to the game with the possibility to 
 
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-6-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-8-2023.jpg)
 
 ### Game Rules
 
@@ -74,14 +78,14 @@ Rules page presents the list of game rules. You have the possibility to insert a
 A rule have a name and the content. System will provide a syntax validation before insert it, it will show a list of occurred errors.
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-7-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-9-2023.jpg)
 
 ### Levels 
 
 It's possible to define multiple levels for a game.
 A level is calculated on a PointConcept and it contains a set of thresholds.
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-8-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-10-2023.jpg)
 
 
 When a player reach a level threshold can be reward with some inventory items.
@@ -92,7 +96,7 @@ It's possible to define:
 * available models: a set of inactive items gained by the player, 
 * active models: a player can be reward with a set of immediately active items.
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-9-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-11-2023.jpg)
 
 
 ### Leaderboards
@@ -117,7 +121,7 @@ Leaderboard fields:
 * Classification name: event name to trigger a particular rule.
 * Delay: delay the trigger of a leaderboard (optional).
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-10-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-12-2023.jpg)
 
 #### General Leaderboard
 
@@ -131,17 +135,13 @@ Leaderboard fields:
 * Classification name: event name to trigger a particular rule.
 * Delay: delay the trigger of a leaderboard (optional).
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-11-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-13-2023.jpg)
 
 ## Game Monitor
 
-Game monitor is accessible from the game box in the console homepage.
-
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-screen12.png)
-
 Game monitor presents the list of the all players in the game and the possibility to filter the list by playerId.
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-12-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-14-2023.jpg)
 
 It's presented the complete state for every player:
 * PointConcept with relative total scores and scores of defined periods,
@@ -153,10 +153,6 @@ It's presented the complete state for every player:
 
 
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-13-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-15-2023.jpg)
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-14-2020.jpg)
-
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-15-2020.jpg)
-
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-16-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-16-2023.jpg)
