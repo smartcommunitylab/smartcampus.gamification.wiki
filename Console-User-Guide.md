@@ -1,9 +1,9 @@
-The Gamification Engine is equipped with a Web console, where the games may be configured.
+The Gamification engine Web console is based upon React-Admin UI framework, where the games may be configured.
 
 When run locally, the web console is accessible through the following link
 
 
-[http://localhost:8010/gamification/consoleweb/](http://localhost:8010/gamification/consoleweb/)
+[http://localhost:3000/#game/](http://localhost:3000/#/game)
 
 ## Games
 
