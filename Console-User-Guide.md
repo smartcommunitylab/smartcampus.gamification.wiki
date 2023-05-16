@@ -10,20 +10,23 @@ When run locally, the web console is accessible through the following link
 Console homepage shows the list of your games.
 
 You can:
-* delete a game clicking the X button (after confirmation, as every delete operation in the console), 
-* view game details clicking on game name,
-* create a new game clicking “_Add new game_” button.
-* monitoring the game
 
+* create a new game by clicking on “_Add new game_” button.
+* export existing games by clicking "_Export_" button.
+* view game details clicking on 'Manage' button.
+* search from list of game by name.
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-1-2020.jpg)
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-1-2023.jpg)
 
-You can create a new game inserting the name and eventually configure some settings:
-* an expiration date for the game.
-* if game accepts hidden challenge, it is possible to configure a date to disclosure them.
+You can create a new game uploading the json file:
 
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-2-2023.jpg)
 
-![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-2-2020.jpg)
+You can export the existing games to json file.
+
+Cliking onf "_Manage_" button will this will open the landing page of game configuration.
+
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/console-3-2023.jpg)
 
 ## Game Details
 
