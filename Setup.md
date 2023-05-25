@@ -35,8 +35,9 @@ This will produce the ready-to-use executable jar with embedded web server (in t
 
 Run the backend server.
 
-`java -jar target\game-engine.web.jar --spring.profiles.active=sec --MONGO_DBNAME=gamification-engine --SPRING_DATA_MONGODB_URL=mongodb://localhost:27017/gamification-engine
-`
+```
+java -jar target\game-engine.web.jar --spring.profiles.active=sec --MONGO_DBNAME=gamification-engine --SPRING_DATA_MONGODB_URL=mongodb://localhost:27017/gamification-engine
+```
 
 Run the front end console by running (from the smartcampus.gamification/gamification-frontend):
 
