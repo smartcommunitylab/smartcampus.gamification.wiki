@@ -19,7 +19,7 @@ Available setup:
 
 ### BackEnd.
 1. Clone the sources:  
-    `git checkout https://github.com/smartcommunitylab/smartcampus.gamification.git`
+    `git clone https://github.com/smartcommunitylab/smartcampus.gamification.git`
 2. build core with Apache Maven (from the smartcampus.gamification/game-engine.core):  
     `mvn install`
 3. build web app with Apache Maven (from the smartcampus.gamification/game-engine.web):  
