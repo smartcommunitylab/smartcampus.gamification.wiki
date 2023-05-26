@@ -25,7 +25,9 @@ Available setup:
 3. build web app with Apache Maven (from the smartcampus.gamification/game-engine.web):  
     `mvn package`
 
-This will produce the ready-to-use executable jar with embedded web server (in the game-engine.web/target folder).
+This will produce the ready-to-use executable jar with embedded web server (in the game-engine.web/target folder). The default configuration of the back end engine core is defined inside 'engine.core.properties'(smartcampus.gamification/game-engine.core/src/main/resources) while the configuration of web application is defined inside application.yml(smartcampus.gamification/game-engine.web/src/main/resources) file. The default configuration can be overriden with custom launch configuration (eclipse or command line) as shown in figure below
+
+![](https://github.com/smartcommunitylab/smartcampus.gamification/blob/master/documentation/wiki/images/environment-variables.jpg)
 
 ### FrontEnd.
 1. build React-Admin front end Gamification console with NPM package manager (from the smartcampus.gamification/gamification-frontend):  
