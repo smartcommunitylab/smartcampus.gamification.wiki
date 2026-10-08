@@ -20,11 +20,9 @@ Available setup:
 ### BackEnd.
 1. Clone the sources:  
     `git clone https://github.com/smartcommunitylab/smartcampus.gamification.git`
-2. build AAC client library with Apache Maven (from the smartcampus.gamification/aac.client-master):  
+2. build core with Apache Maven (from the smartcampus.gamification/game-engine.core):  
     `mvn install`
-3. build core with Apache Maven (from the smartcampus.gamification/game-engine.core):  
-    `mvn install`
-4. build web app with Apache Maven (from the smartcampus.gamification/game-engine.web):  
+3. build web app with Apache Maven (from the smartcampus.gamification/game-engine.web):  
     `mvn package`
 
 This will produce the ready-to-use executable jar with embedded web server (in the game-engine.web/target folder). The default configuration of the back end engine core is defined inside 'engine.core.properties'(smartcampus.gamification/game-engine.core/src/main/resources) while the configuration of web application is defined inside application.yml(smartcampus.gamification/game-engine.web/src/main/resources) file. The default configuration can be overriden with custom launch configuration (eclipse or command line) as shown in figure below
